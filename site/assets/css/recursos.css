@@ -10,7 +10,7 @@
 .feat-item.active h3 { color: var(--c); }
 .feat-item p { color: var(--muted); font-size: 13.5px; line-height: 1.5; max-height: 0; overflow: hidden; opacity: 0; transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease, margin 0.5s ease; }
 .feat-item.active p { max-height: 110px; opacity: 1; margin-top: 6px; }
-.feat-screen { position: sticky; top: 84px; margin: 0; border: 1px solid var(--line-strong); border-radius: 14px; overflow: hidden; background: var(--surface); box-shadow: 0 30px 80px -28px rgba(0, 0, 0, 0.6), 0 0 90px -34px var(--accent); }
+.feat-screen { position: sticky; top: 84px; margin: 0; border: 1px solid var(--line-strong); border-radius: 0; overflow: hidden; background: var(--surface); box-shadow: 0 30px 80px -28px rgba(0, 0, 0, 0.6), 0 0 90px -34px var(--accent); }
 .feat-bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; border-bottom: 1px solid var(--line-strong); font: 500 11px var(--mono); color: var(--muted); }
 .feat-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); }
 .feat-bar span { margin-left: 8px; }
@@ -19,8 +19,10 @@
 .feat-stage img.t-light { display: none; }
 :root[data-theme="light"] .feat-stage img.t-dark { display: none; }
 :root[data-theme="light"] .feat-stage img.t-light { display: block; }
-.feat-stage video { opacity: 0; transition: opacity 0.4s ease; }
+.feat-stage video { opacity: 0; transition: opacity 0.38s ease; z-index: 1; }
 .feat-stage video.on { opacity: 1; }
+.feat-stage video.top { z-index: 2; }
+.feat-stage video.snap { transition: none; }
 .feat-stage [hidden] { display: none !important; }
 .feat-soon { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; padding: 24px; color: var(--muted); font-size: 14px; background: var(--surface); }
 .feat-soon svg { width: 56px; height: 56px; fill: var(--accent); opacity: 0.6; }
