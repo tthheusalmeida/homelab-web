@@ -133,7 +133,7 @@
     var panel = el("div", { class: "cc-panel", id: "cc-panel" }, rows);
     panel.hidden = !showPanel;
 
-    var link = el("a", { href: "/privacidade/#cookies", text: "Política de privacidade e cookies" });
+    var link = el("a", { href: "/privacidade/", text: "Política de privacidade e cookies" });
     var text = el("p", { id: "cc-text" }, [
       document.createTextNode("Usamos só o essencial para o site funcionar. Análise de uso e marketing ficam desligados até você escolher. Leia a "),
       link,
