@@ -145,3 +145,38 @@ test('when checking the new pages, should have no inline script, style or handle
         ok(preg_match('/\son[a-z]+="/i', $html) !== 1, "handler inline em $page");
     }
 });
+test('when every page loads, should include the honeycomb loader and the page transition script', function () use ($siteFiles, $read) {
+    foreach ($siteFiles(['html']) as $rel) {
+        $html = $read($rel);
+        ok(str_contains($html, 'class="hx-loader"'), "$rel sem o véu de carregamento em colmeia");
+        ok(str_contains($html, 'assets/css/transicao.css') && str_contains($html, 'assets/js/transicao.js'), "$rel sem transicao.css/js");
+    }
+});
+test('when reading the footer, should not list the personal GitHub profile in the company area', function () use ($read) {
+    ok(!str_contains($read('index.html'), 'github.com/tthheusalmeida</a>'), 'perfil pessoal no rodapé');
+});
+test('when reading the features section, should list 7 features, each with a video in both themes', function () use ($read, $siteDir) {
+    $html = $read('index.html');
+    preg_match_all('/class="feat-item"[^>]*data-clip="([^"]+)"/', $html, $m);
+    eq(count($m[1]), 7, 'recursos na lista');
+    foreach ($m[1] as $clip) {
+        foreach (['dark', 'light'] as $theme) {
+            foreach (['mp4', 'webm'] as $ext) {
+                ok(is_file("$siteDir/assets/app/video/$clip-$theme.$ext"), "falta o vídeo $clip-$theme.$ext");
+            }
+        }
+    }
+});
+test('when reading the landing page, should have no 3D laptop or device markup left', function () use ($read, $siteDir) {
+    $html = $read('index.html');
+    foreach (['laptop', 'device3d', 'data-story', 'id="keys"'] as $needle) {
+        ok(!str_contains($html, $needle), "sobrou '$needle' do notebook 3D");
+    }
+    ok(!is_file("$siteDir/device3d.js"), 'device3d.js ainda existe');
+});
+test('when reading the AI section, should show the logo of each provider', function () use ($read, $siteDir) {
+    $html = $read('index.html');
+    foreach (['gemini', 'anthropic', 'groq'] as $logo) {
+        ok(str_contains($html, "assets/ia/$logo.png") && is_file("$siteDir/assets/ia/$logo.png"), "logo $logo");
+    }
+});

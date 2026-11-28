@@ -1,0 +1,15 @@
+/* Carregamento igual ao do app: os três hexágonos da marca acendem em sequência (ver HexLoader no app).
+   Também faz a transição entre páginas. Sem JS, o véu some sozinho depois de 3 s. */
+.hx-loader { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: var(--bg, #0a0b0d); opacity: 1; visibility: visible; transition: opacity 0.45s ease, visibility 0s linear 0s; animation: hxFailsafe 0.01s linear 3s forwards; }
+.hx-loader.is-done { opacity: 0; visibility: hidden; transition: opacity 0.45s ease, visibility 0s linear 0.45s; pointer-events: none; }
+.hx-loader.is-leaving { opacity: 1; visibility: visible; transition: opacity 0.22s ease; animation: none; pointer-events: auto; }
+.hx-comb { width: 64px; height: 64px; color: var(--accent, #22d3ee); fill: currentColor; }
+.hx-comb .hex-cell { animation: hxPulse 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.hx-comb .hex-cell:nth-child(2) { animation-delay: 0.15s; }
+.hx-comb .hex-cell:nth-child(3) { animation-delay: 0.3s; }
+@keyframes hxPulse { 0%, 100% { opacity: 0.22; transform: scale(0.88); } 40% { opacity: 1; transform: scale(1); } }
+@keyframes hxFailsafe { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .hx-loader, .hx-loader.is-done, .hx-loader.is-leaving { transition: none; }
+  .hx-comb .hex-cell { animation: none; opacity: 1; transform: none; }
+}

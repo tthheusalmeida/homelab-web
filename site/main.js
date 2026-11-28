@@ -55,101 +55,6 @@
 
   /* A colmeia com "dedo" (hover) agora vive em honey.js; no celular ela vira slide (slider.js). */
 
-  /* ───── Teclado do notebook ───── */
-  var keysEl = document.getElementById("keys");
-  var keyEls = [];
-  if (keysEl) {
-    var layout = [
-      [1.4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-      [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.6],
-      [1.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.1],
-      [1.8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2.1],
-      [2.3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2.6],
-      [1, 1, 1, 1.3, 5.6, 1.3, 1, 1, 1, 1]
-    ];
-    layout.forEach(function (row) {
-      var r = document.createElement("div");
-      r.className = "krow";
-      row.forEach(function (w) {
-        var k = document.createElement("span");
-        k.className = "key";
-        k.style.flex = w + " 1 0";
-        r.appendChild(k);
-        keyEls.push(k);
-      });
-      keysEl.appendChild(r);
-    });
-  }
-  var keyTimer = 0;
-  function pulseKeys() {
-    if (reduced || !keyEls.length) return;
-    keyEls.forEach(function (k) { k.classList.remove("on"); });
-    for (var n = 0; n < 4; n++) keyEls[Math.floor(Math.random() * keyEls.length)].classList.add("on");
-  }
-
-  /* ───── História do notebook ───── */
-  var story = document.querySelector("[data-story]");
-  var shots = story.querySelectorAll(".shot");
-  var wrap = document.getElementById("laptop-wrap");
-  var steps = story.querySelectorAll(".story-steps li");
-  var dots = story.querySelectorAll(".progress-dots i");
-  var laptop = document.getElementById("laptop");
-  var pal = HL.palette.map(function (c) { return "#" + c.toString(16).padStart(6, "0"); });
-  var total = steps.length;
-  var current = -1;
-  var smoothP = 0, targetP = 0, smoothOpen = 0, targetOpen = 0;
-
-  steps.forEach(function (li, i) { li.style.setProperty("--c", pal[i % pal.length]); });
-  dots.forEach(function (d, i) { d.style.setProperty("--c", pal[i % pal.length]); });
-
-  function setStep(i) {
-    if (i === current) return;
-    current = i;
-    shots.forEach(function (s, k) { s.classList.toggle("is-active", k === i); });
-    steps.forEach(function (s, k) {
-      s.classList.toggle("active", k === i);
-      s.classList.toggle("done", k < i);
-    });
-    dots.forEach(function (d, k) { d.classList.toggle("on", k === i); });
-    if (wrap) wrap.style.setProperty("--amb", pal[i % pal.length]);
-    pulseKeys();
-  }
-
-  function readStory() {
-    var rect = story.getBoundingClientRect();
-    var vh = window.innerHeight;
-    var span = Math.max(1, rect.height - vh);
-    targetP = Math.min(0.9999, Math.max(0, -rect.top / span));
-    // o notebook começa fechado e abre conforme a seção sobe na tela
-    targetOpen = Math.min(1, Math.max(0, (vh * 0.6 - rect.top) / (vh * 0.7)));
-    setStep(Math.floor(targetP * total));
-
-  }
-  window.addEventListener("scroll", readStory, { passive: true });
-  window.addEventListener("resize", readStory);
-  readStory();
-  if (current < 0) setStep(0);
-
-  // o notebook gira continuamente com a rolagem (e não aos saltos)
-  var lastKey = 0;
-  function tick(now) {
-    smoothP += (targetP - smoothP) * 0.08;
-    smoothOpen += (targetOpen - smoothOpen) * (reduced ? 1 : 0.12);
-    var op = smoothOpen * smoothOpen * (3 - 2 * smoothOpen);
-    laptop.style.setProperty("--open", op.toFixed(3));
-    HL.story = { step: current, open: op, p: smoothP }; // lido por device3d.js (notebook/tablet 3D)
-    if (!reduced) {
-      var ry = Math.sin(smoothP * Math.PI * 2.2) * 9 - 2;
-      var rx = 2 + Math.cos(smoothP * Math.PI * 1.6) * 2;
-      laptop.style.setProperty("--ry", ry.toFixed(2) + "deg");
-      laptop.style.setProperty("--rx", rx.toFixed(2) + "deg");
-      if (op > 0.95 && now - lastKey > 700) { lastKey = now; pulseKeys(); }
-    }
-    requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
-
-
   /* ───── "Como usar": cada animação chama a próxima (passo → fluxo → passo ...) ───── */
   function startFlow() {
     var seq = Array.prototype.slice.call(document.querySelectorAll("#flow [data-seq]"));
@@ -168,25 +73,6 @@
     }
     play(0);
   }
-
-  /* ───── Clique nos recursos: rola até o ponto da história ───── */
-  function goToStep(i) {
-    var story = document.querySelector("[data-story]");
-    var span = story.offsetHeight - window.innerHeight;
-    // Pula direto (sem rolagem suave): a seção é "sticky", então o pulo não aparece na tela, e a rolagem suave
-    // passaria por todos os recursos do caminho, trocando captura, texto e cor várias vezes (a "tremida").
-    var root = document.documentElement;
-    root.style.scrollBehavior = "auto"; // o CSS global tem scroll-behavior: smooth
-    window.scrollTo(0, story.offsetTop + span * ((i + 0.5) / total));
-    root.style.scrollBehavior = "";
-  }
-  document.querySelectorAll(".story-steps li, .progress-dots i").forEach(function (el) {
-    var i = Number(el.getAttribute("data-i"));
-    el.addEventListener("click", function () { goToStep(i); });
-    el.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goToStep(i); }
-    });
-  });
 
   /* ───── Voltar ao topo: aparece após o primeiro scroll e mostra o progresso da página ───── */
   var toTop = document.getElementById("to-top");

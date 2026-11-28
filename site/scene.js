@@ -27,6 +27,9 @@
 
   var ambient = new THREE.AmbientLight(0xffffff, 0.55);
   var key = new THREE.DirectionalLight(0x22d3ee, 0.55);
+  var sun = new THREE.DirectionalLight(0xffffff, 0.5);
+  sun.position.set(-5, 9, 8);
+  scene.add(sun);
   key.position.set(6, 8, 10);
   var fill = new THREE.PointLight(0xffffff, 0.6, 40);
   fill.position.set(-8, -4, 8);
@@ -37,8 +40,8 @@
   var darkMat = new THREE.MeshStandardMaterial({ color: 0x1a1d21, metalness: 0.5, roughness: 0.5 });
   /* Cores exatas do ícone do app: #e0f2fe (claras) e #22d3ee (ciano) */
   var ICON_LIGHT = 0xe0f2fe, ICON_CYAN = 0x22d3ee;
-  var logoMat = new THREE.MeshStandardMaterial({ color: ICON_LIGHT, emissive: ICON_LIGHT, emissiveIntensity: 0.32, metalness: 0, roughness: 0.55 });
-  var cyanMat = new THREE.MeshStandardMaterial({ color: ICON_CYAN, emissive: ICON_CYAN, emissiveIntensity: 0.32, metalness: 0, roughness: 0.55 });
+  var logoMat = new THREE.MeshStandardMaterial({ color: ICON_LIGHT, emissive: ICON_LIGHT, emissiveIntensity: 0.1, metalness: 0, roughness: 0.55 });
+  var cyanMat = new THREE.MeshStandardMaterial({ color: ICON_CYAN, emissive: ICON_CYAN, emissiveIntensity: 0.16, metalness: 0, roughness: 0.55 });
   /* Bordas do logo: cinza suave nas peças claras e azul mais escuro na ciano.
      Cada peça ganha um contorno grosso (casco um pouco maior, só a face de trás) e a linha da aresta. */
   var EDGE_GRAY = 0x9aa5b1, EDGE_BLUE = 0x0e7490;
@@ -110,7 +113,7 @@
   function makeLogo() {
     function part(material, x, y, ox, oy, oz, rz) {
       var blue = material === cyanMat;
-      var m = hexPrism(0.95, 0.5, material);
+      var m = hexPrism(0.95, 0.4, material);
       m.children[0].material = blue ? blueLine : grayLine;
       return { m: m, x: x, y: y, ox: ox, oy: oy, oz: oz, rz: rz };
     }
@@ -170,9 +173,12 @@
       var fs = new THREE.Scene();
       var fcam = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
       fcam.position.set(0, 0, 11);
-      fs.add(new THREE.AmbientLight(0xffffff, 0.8));
-      var fkey = new THREE.DirectionalLight(0xffffff, 0.6);
-      fkey.position.set(4, 6, 8);
+      fs.add(new THREE.AmbientLight(0xffffff, 0.45));
+      var fkey = new THREE.DirectionalLight(0xffffff, 0.75);
+      fkey.position.set(-4, 7, 8);
+      var frim = new THREE.PointLight(0x22d3ee, 0.9, 40);
+      frim.position.set(5, -3, 6);
+      fs.add(frim);
       fs.add(fkey);
       var L2 = makeLogo();
       fs.add(L2.group);
@@ -222,19 +228,18 @@
     var intro = reduced ? 1 : Math.min(1, Math.max(0, (t - 0.1) / 1.3));
     var scatter = smooth(heroS, 0.04, 0.75);
     placeParts(L1, intro * (1 - scatter), t, 0.22);
-    logo.visible = wide && scatter < 0.995; // no celular o logo some: o vídeo ocupa o lugar
-    /* Em tela larga o logo fica atrás do vídeo do hero (maior que ele, para aparecer pelas bordas) e
-       acompanha o vídeo com um pouco de atraso ao rolar, formando um efeito de profundidade */
-    var shot = wide ? document.querySelector(".hero-shot") : null, sb = shot ? shot.getBoundingClientRect() : null;
+    logo.visible = scatter < 0.995;
+    /* O logo fica no espaço do hero (.hero-stage) e acompanha a página com um pouco de atraso ao rolar */
+    var shot = document.querySelector(".hero-stage"), sb = shot ? shot.getBoundingClientRect() : null;
     if (sb && sb.width > 0) {
       var pc = pointOnPlane(sb.left + sb.width / 2, sb.top + sb.height / 2 + sy * 0.3, 0);
       var pe = pointOnPlane(sb.left + sb.width, sb.top + sb.height / 2, 0);
       var halfW = Math.abs(pe.x - pc.x);
-      logo.scale.setScalar(wide ? 1.55 : 0.5);
+      logo.scale.setScalar(wide ? 1.55 : 0.75);
       logo.position.x = pc.x;
       logo.position.y = pc.y + Math.sin(t * 0.9) * 0.15;
     } else {
-      logo.scale.setScalar(wide ? 1.55 : 0.5);
+      logo.scale.setScalar(wide ? 1.55 : 0.75);
       logo.position.x = wide ? 4.4 : 0;
       logo.position.y = (wide ? 0.2 : 3.1) + Math.sin(t * 0.9) * 0.15;
     }
