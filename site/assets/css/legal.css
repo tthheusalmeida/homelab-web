@@ -20,10 +20,3 @@
 .company a { color: var(--accent); }
 .legal-card.company { gap: 4px; font-size: 15px; }
 .legal-card.company strong { font-size: 17px; }
-
-
-/* Rodapé: usa .footer / .foot-grid de styles.css (igual à landing). */
-.footer .company { gap: 4px; margin-bottom: 14px; }
-.footer .company span { overflow-wrap: anywhere; }
-.footer .foot-about .brand { display: inline-flex; color: var(--text); }
-.footer .foot-grid li .linklike { padding: 0; text-align: left; }
