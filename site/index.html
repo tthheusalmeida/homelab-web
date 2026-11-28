@@ -32,8 +32,11 @@
   <link rel="stylesheet" href="assets/css/fonts.css" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="assets/css/consent.css" />
+  <link rel="stylesheet" href="assets/css/recursos.css" />
+  <link rel="stylesheet" href="assets/css/transicao.css" />
 </head>
 <body>
+  <div class="hx-loader" aria-hidden="true"><svg class="hx-comb" viewBox="0 0 48 48" aria-hidden="true"><path class="hex-cell" d="M24.00 8.90L29.72 12.20L29.72 18.80L24.00 22.10L18.28 18.80L18.28 12.20Z"/><path class="hex-cell" d="M31.40 21.80L37.12 25.10L37.12 31.70L31.40 35.00L25.68 31.70L25.68 25.10Z"/><path class="hex-cell" d="M16.60 21.80L22.32 25.10L22.32 31.70L16.60 35.00L10.88 31.70L10.88 25.10Z"/></svg></div>
   <canvas id="bg" aria-hidden="true"></canvas>
 
   <header class="nav" id="nav">
@@ -70,76 +73,35 @@
         </div>
         <p class="fine reveal d3">Windows e Linux · Sem cartão para começar</p>
       </div>
-      <figure class="hero-shot reveal d2" data-clip="mapa-mental" data-title="Mapa mental" data-where="Página › Mapa mental" aria-label="O HomeLab gerando um mapa mental">
-        <div class="hero-shot-bar"><i></i><i></i><i></i><span>HomeLab</span></div>
-        <div class="hero-shot-screen">
-          <img class="t-dark" src="assets/app/mapa-mental-dark-1040.png" width="1040" height="627" alt="Mapa mental de um resumo" />
-          <img class="t-light" src="assets/app/mapa-mental-light-1040.png" width="1040" height="627" alt="Mapa mental de um resumo" />
-          <video id="hero-video" muted loop playsinline preload="none" aria-hidden="true"></video>
-          <div class="hero-prog" aria-hidden="true"><i></i></div>
-        </div>
-      </figure>
+      <div class="hero-stage" aria-hidden="true"></div>
     </section>
 
-    <!-- HISTÓRIA DO NOTEBOOK -->
-    <section class="story" id="recursos" data-story>
-      <div class="story-sticky">
-
-        <div class="story-text">
-          <p class="eyebrow">// recursos</p>
-          <h2>Do vídeo ao conhecimento, em um só lugar.</h2>
-          <ol class="story-steps" role="list">
-            <li tabindex="0" role="button" data-i="0"><h3>Sua biblioteca</h3><p>Páginas por categorias e tags, com busca no título e no texto. Tudo em Markdown, numa pasta sua.</p></li>
-            <li tabindex="0" role="button" data-i="1" data-video="nova-tarefa"><h3>Traga o conteúdo</h3><p>Link de vídeo ou PDF. O app baixa, transcreve e divide em partes, com o progresso de cada etapa.</p></li>
-            <li tabindex="0" role="button" data-i="2" data-video="mapa-mental"><h3>Mapa mental</h3><p>A IA monta o mapa do resumo em colmeia. Edite, guarde e baixe em PNG.</p></li>
-            <li tabindex="0" role="button" data-i="3"><h3>Infográfico</h3><p>O resumo vira uma história visual: passos, comparativos e números. Baixe em PNG, SVG ou PDF.</p></li>
-            <li tabindex="0" role="button" data-i="4"><h3>Leitura sem distração</h3><p>Fonte, tamanho, zoom e cores do seu jeito, com sumário e busca no texto.</p></li>
-            <li tabindex="0" role="button" data-i="5" data-video="paleta"><h3>Rápido de verdade</h3><p>Ctrl K abre a busca em qualquer tela. Navegue só com o teclado.</p></li>
+    <!-- RECURSOS -->
+    <section class="section" id="recursos">
+      <div class="container">
+        <p class="eyebrow reveal">// recursos</p>
+        <h2 class="reveal d1 big">Do vídeo ao conhecimento, em um só lugar.</h2>
+        <p class="lead reveal d2">Escolha um recurso e veja o app funcionando.</p>
+        <div class="feat-grid">
+          <ol class="feat-list" role="list">
+            <li><button class="feat-item" type="button" aria-pressed="false" data-title="Nova tarefa" data-clip="nova-tarefa" data-still="nova-tarefa"><h3><small>01</small>Traga o conteúdo</h3><p>Cole o link de uma aula ou escolha um PDF. O app baixa, transcreve no seu computador e divide em partes, com o progresso de cada etapa.</p></button></li>
+            <li><button class="feat-item" type="button" aria-pressed="false" data-title="Biblioteca › Livros" data-clip="livros"><h3><small>02</small>Monte livros com suas páginas</h3><p>Junte páginas em um livro, com sumário, capítulos e progresso de leitura. Veja os prontos e depois monte o seu.</p></button></li>
+            <li><button class="feat-item" type="button" aria-pressed="false" data-title="Página › Mapa mental" data-clip="mapa-mental"><h3><small>03</small>Mapa mental</h3><p>A IA monta o mapa do resumo em colmeia. Edite, guarde e baixe em PNG.</p></button></li>
+            <li><button class="feat-item" type="button" aria-pressed="false" data-title="Página › Infográfico" data-clip="infografico" data-still="infografico"><h3><small>04</small>Infográfico</h3><p>O resumo vira uma história visual: passos, comparativos e números. Baixe em PNG, SVG ou PDF.</p></button></li>
+            <li><button class="feat-item" type="button" aria-pressed="false" data-title="Página › Modo leitura" data-clip="leitura" data-still="leitura"><h3><small>05</small>Leitura sem distração</h3><p>O modo leitura com fonte, tamanho, zoom e cores do seu jeito, com sumário ao lado.</p></button></li>
+            <li><button class="feat-item" type="button" aria-pressed="false" data-title="IA › Conversa" data-clip="chat-rag"><h3><small>06</small>Pergunte ao seu texto</h3><p>Converse com a IA e ela responde com base nas páginas da sua biblioteca, buscando por significado (RAG).</p></button></li>
+            <li><button class="feat-item" type="button" aria-pressed="false" data-title="Configurações › Backup" data-clip="backup"><h3><small>07</small>Backup em um clique</h3><p>Um único .zip com o que você escolher levar. Suas chaves nunca vão junto.</p></button></li>
           </ol>
-        </div>
-
-        <div class="laptop-wrap" id="laptop-wrap">
-          <div class="laptop" id="laptop">
-            <div class="ambi" aria-hidden="true"></div>
-            <div class="lid">
-              <div class="camera"></div>
-              <div class="screen">
-                <div class="shot is-active">
-                  <img class="t-dark" src="assets/app/biblioteca-dark.png" srcset="assets/app/biblioteca-dark-520.png 520w, assets/app/biblioteca-dark-1040.png 1040w, assets/app/biblioteca-dark.png 1360w" sizes="(max-width: 620px) 94vw, 520px" alt="Biblioteca de páginas" onerror="this.onerror=null;this.src='assets/biblioteca.png'" />
-                  <img class="t-light" src="assets/app/biblioteca-light.png" srcset="assets/app/biblioteca-light-520.png 520w, assets/app/biblioteca-light-1040.png 1040w, assets/app/biblioteca-light.png 1360w" sizes="(max-width: 620px) 94vw, 520px" alt="Biblioteca de páginas" onerror="this.onerror=null;this.src='assets/biblioteca.png'" />
-                </div>
-                <div class="shot">
-                  <img class="t-dark" src="assets/app/nova-tarefa-dark.png" srcset="assets/app/nova-tarefa-dark-520.png 520w, assets/app/nova-tarefa-dark-1040.png 1040w, assets/app/nova-tarefa-dark.png 1360w" sizes="(max-width: 620px) 94vw, 520px" alt="Nova tarefa" loading="lazy" onerror="this.onerror=null;this.src='assets/nova-tarefa.png'" />
-                  <img class="t-light" src="assets/app/nova-tarefa-light.png" srcset="assets/app/nova-tarefa-light-520.png 520w, assets/app/nova-tarefa-light-1040.png 1040w, assets/app/nova-tarefa-light.png 1360w" sizes="(max-width: 620px) 94vw, 520px" alt="Nova tarefa" loading="lazy" onerror="this.onerror=null;this.src='assets/nova-tarefa.png'" />
-                </div>
-                <div class="shot">
-                  <img class="t-dark" src="assets/app/mapa-mental-dark.png" srcset="assets/app/mapa-mental-dark-520.png 520w, assets/app/mapa-mental-dark-1040.png 1040w, assets/app/mapa-mental-dark.png 1360w" sizes="(max-width: 620px) 94vw, 520px" alt="Mapa mental em colmeia" loading="lazy" onerror="this.onerror=null;this.src='assets/mapa-mental.png'" />
-                  <img class="t-light" src="assets/app/mapa-mental-light.png" srcset="assets/app/mapa-mental-light-520.png 520w, assets/app/mapa-mental-light-1040.png 1040w, assets/app/mapa-mental-light.png 1360w" sizes="(max-width: 620px) 94vw, 520px" alt="Mapa mental em colmeia" loading="lazy" onerror="this.onerror=null;this.src='assets/mapa-mental.png'" />
-                </div>
-                <div class="shot">
-                  <img class="t-dark" src="assets/app/infografico-dark.png" srcset="assets/app/infografico-dark-520.png 520w, assets/app/infografico-dark-1040.png 1040w, assets/app/infografico-dark.png 1360w" sizes="(max-width: 620px) 94vw, 520px" alt="Infográfico de um resumo" loading="lazy" onerror="this.onerror=null;this.src='assets/infografico.png'" />
-                  <img class="t-light" src="assets/app/infografico-light.png" srcset="assets/app/infografico-light-520.png 520w, assets/app/infografico-light-1040.png 1040w, assets/app/infografico-light.png 1360w" sizes="(max-width: 620px) 94vw, 520px" alt="Infográfico de um resumo" loading="lazy" onerror="this.onerror=null;this.src='assets/infografico.png'" />
-                </div>
-                <div class="shot">
-                  <img class="t-dark" src="assets/app/leitura-dark.png" srcset="assets/app/leitura-dark-520.png 520w, assets/app/leitura-dark-1040.png 1040w, assets/app/leitura-dark.png 1360w" sizes="(max-width: 620px) 94vw, 520px" alt="Página no modo leitura" loading="lazy" onerror="this.onerror=null;this.src='assets/leitura.png'" />
-                  <img class="t-light" src="assets/app/leitura-light.png" srcset="assets/app/leitura-light-520.png 520w, assets/app/leitura-light-1040.png 1040w, assets/app/leitura-light.png 1360w" sizes="(max-width: 620px) 94vw, 520px" alt="Página no modo leitura" loading="lazy" onerror="this.onerror=null;this.src='assets/leitura.png'" />
-                </div>
-                <div class="shot">
-                  <img class="t-dark" src="assets/app/paleta-dark.png" srcset="assets/app/paleta-dark-520.png 520w, assets/app/paleta-dark-1040.png 1040w, assets/app/paleta-dark.png 1360w" sizes="(max-width: 620px) 94vw, 520px" alt="Paleta de comandos" loading="lazy" onerror="this.onerror=null;this.src='assets/paleta-de-comandos.png'" />
-                  <img class="t-light" src="assets/app/paleta-light.png" srcset="assets/app/paleta-light-520.png 520w, assets/app/paleta-light-1040.png 1040w, assets/app/paleta-light.png 1360w" sizes="(max-width: 620px) 94vw, 520px" alt="Paleta de comandos" loading="lazy" onerror="this.onerror=null;this.src='assets/paleta-de-comandos.png'" />
-                </div>
-                <div class="glare"></div>
-              </div>
+          <figure class="feat-screen" aria-label="O HomeLab em uso">
+            <div class="feat-bar"><i></i><i></i><i></i><span>HomeLab</span></div>
+            <div class="feat-stage">
+              <img class="t-dark" src="assets/app/nova-tarefa-dark-1040.png" width="1040" height="627" alt="" />
+              <img class="t-light" src="assets/app/nova-tarefa-light-1040.png" width="1040" height="627" alt="" />
+              <video muted playsinline preload="none" aria-hidden="true"></video>
+              <div class="feat-soon" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7.2 L29.7 10.5 L29.7 17.1 L24 20.4 L18.3 17.1 L18.3 10.5Z"/><path d="M31.4 21.8 L37.1 25.1 L37.1 31.7 L31.4 35 L25.7 31.7 L25.7 25.1Z"/><path d="M16.6 21.8 L22.3 25.1 L22.3 31.7 L16.6 35 L10.9 31.7 L10.9 25.1Z"/></svg><span>Vídeo deste recurso em breve.</span></div>
+              <div class="feat-prog" aria-hidden="true"><i></i></div>
             </div>
-            <div class="chin"></div>
-            <div class="deck-wrap">
-              <div class="deck">
-                <div class="keys" id="keys"></div>
-                <div class="trackpad"></div>
-              </div>
-            </div>
-          </div>
-          <div class="progress-dots"><i tabindex="0" role="button" data-i="0" aria-label="Ir para o recurso 1"></i><i tabindex="0" role="button" data-i="1" aria-label="Ir para o recurso 2"></i><i tabindex="0" role="button" data-i="2" aria-label="Ir para o recurso 3"></i><i tabindex="0" role="button" data-i="3" aria-label="Ir para o recurso 4"></i><i tabindex="0" role="button" data-i="4" aria-label="Ir para o recurso 5"></i><i tabindex="0" role="button" data-i="5" aria-label="Ir para o recurso 6"></i></div>
+          </figure>
         </div>
       </div>
     </section>
@@ -192,8 +154,8 @@
           </ul>
         </div>
         <div class="honey sm" aria-label="IAs compatíveis">
-          <div class="honey-row"><div class="hexcell  reveal "><h3>Gemini</h3><span class="tag">nuvem</span></div><div class="hexcell  reveal d1"><h3>Claude</h3><span class="tag">nuvem</span></div><div class="hexcell  reveal d2"><h3>Groq</h3><span class="tag">nuvem</span></div></div>
-          <div class="honey-row off"><div class="hexcell accent reveal d3"><h3>Ollama</h3><span class="tag">local</span></div><div class="hexcell reveal d3"><h3>Troca automática</h3><p>se o modelo estiver sobrecarregado</p></div></div>
+          <div class="honey-row"><div class="hexcell  reveal "><img class="ai-logo" src="assets/ia/gemini.png" width="40" height="40" alt="" /><h3>Gemini</h3><span class="tag">nuvem</span></div><div class="hexcell  reveal d1"><img class="ai-logo" src="assets/ia/anthropic.png" width="40" height="40" alt="" /><h3>Claude</h3><span class="tag">nuvem</span></div><div class="hexcell  reveal d2"><img class="ai-logo inv" src="assets/ia/groq.png" width="40" height="40" alt="" /><h3>Groq</h3><span class="tag">nuvem</span></div></div>
+          <div class="honey-row off"><div class="hexcell accent reveal d3"><img class="ai-logo inv" src="assets/ia/ollama.png" width="40" height="40" alt="" /><h3>Ollama</h3><span class="tag">local</span></div><div class="hexcell reveal d3"><h3>Troca automática</h3><p>se o modelo estiver sobrecarregado</p></div></div>
         </div>
       </div>
     </section>
@@ -214,7 +176,7 @@
                 <span class="clip-play" aria-hidden="true"></span>
               </button>
             </div>
-            <div class="clip-body"><h3>Livros</h3><p>Agrupe páginas com sumário, busca e progresso de leitura.</p><span class="where">Biblioteca › Livros</span></div>
+            <div class="clip-body"><h3>Livros</h3><span class="where">Biblioteca › Livros</span><p>Agrupe páginas com sumário, busca e progresso de leitura.</p></div>
           </article>
           <article class="clip-card reveal" data-clip="buscar" data-title="Buscar no texto" data-where="Páginas › Ctrl F">
             <div class="clip-media">
@@ -225,7 +187,7 @@
                 <span class="clip-play" aria-hidden="true"></span>
               </button>
             </div>
-            <div class="clip-body"><h3>Buscar no texto</h3><p>Ctrl F acha a frase inteira e destaca cada ocorrência.</p><span class="where">Páginas › Ctrl F</span></div>
+            <div class="clip-body"><h3>Buscar no texto</h3><span class="where">Páginas › Ctrl F</span><p>Ctrl F acha a frase inteira e destaca cada ocorrência.</p></div>
           </article>
           <article class="clip-card reveal" data-clip="transcricao" data-title="Transcrição com tempo" data-where="Página › Transcrição">
             <div class="clip-media">
@@ -236,7 +198,7 @@
                 <span class="clip-play" aria-hidden="true"></span>
               </button>
             </div>
-            <div class="clip-body"><h3>Transcrição com tempo</h3><p>Marcas de tempo e linha do tempo que abrem o vídeo no ponto certo.</p><span class="where">Página › Transcrição</span></div>
+            <div class="clip-body"><h3>Transcrição com tempo</h3><span class="where">Página › Transcrição</span><p>Marcas de tempo e linha do tempo que abrem o vídeo no ponto certo.</p></div>
           </article>
           <article class="clip-card reveal" data-clip="visual" data-title="Seu visual" data-where="Configurações › Aparência">
             <div class="clip-media">
@@ -247,7 +209,7 @@
                 <span class="clip-play" aria-hidden="true"></span>
               </button>
             </div>
-            <div class="clip-body"><h3>Seu visual</h3><p>Tema claro ou escuro e a cor de destaque que você escolher.</p><span class="where">Configurações › Aparência</span></div>
+            <div class="clip-body"><h3>Seu visual</h3><span class="where">Configurações › Aparência</span><p>Tema claro ou escuro e a cor de destaque que você escolher.</p></div>
           </article>
           <article class="clip-card reveal" data-clip="consumo" data-title="Consumo da IA" data-where="IA › Consumo">
             <div class="clip-media">
@@ -258,7 +220,7 @@
                 <span class="clip-play" aria-hidden="true"></span>
               </button>
             </div>
-            <div class="clip-body"><h3>Consumo da IA</h3><p>Acompanhe requisições e custo, sem surpresa na fatura.</p><span class="where">IA › Consumo</span></div>
+            <div class="clip-body"><h3>Consumo da IA</h3><span class="where">IA › Consumo</span><p>Acompanhe requisições e custo, sem surpresa na fatura.</p></div>
           </article>
           <article class="clip-card reveal" data-clip="backup" data-title="Backup em um clique" data-where="Configurações › Backup">
             <div class="clip-media">
@@ -269,7 +231,7 @@
                 <span class="clip-play" aria-hidden="true"></span>
               </button>
             </div>
-            <div class="clip-body"><h3>Backup em um clique</h3><p>Um único .zip com o que você escolher levar.</p><span class="where">Configurações › Backup</span></div>
+            <div class="clip-body"><h3>Backup em um clique</h3><span class="where">Configurações › Backup</span><p>Um único .zip com o que você escolher levar.</p></div>
           </article>
         </div>
         <ul class="more-row">
@@ -405,7 +367,6 @@
           </address>
           <ul>
             <li><a href="/contato/">Contato</a></li>
-            <li><a href="https://github.com/tthheusalmeida">github.com/tthheusalmeida</a></li>
           </ul>
         </div>
       </div>
@@ -429,13 +390,13 @@
   <script src="assets/vendor/three.min.js"></script>
   <script src="scene.js"></script>
   <script src="main.js"></script>
-  <script src="device3d.js"></script>
+  <script src="recursos.js"></script>
   <script src="slider.js"></script>
-  <script src="hero-video.js"></script>
   <script src="player.js"></script>
   <script src="faq.js"></script>
   <script src="honey.js"></script>
   <script src="assets/js/empresa.js" defer></script>
+  <script src="assets/js/transicao.js" defer></script>
   <script src="assets/js/trackers-config.js"></script>
   <script src="assets/js/consent.js" defer></script>
 </body>

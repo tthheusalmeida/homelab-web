@@ -1,7 +1,6 @@
 /* Vídeos da landing em tela maior.
    - Qualquer [data-clip] ganha um botão (hexágono) que aparece no hover e abre o modal.
    - Os cartões de "E tem mais" tocam uma prévia no hover e abrem o modal no clique.
-   - O notebook 3D tem o botão também: abre o clipe do passo atual (ou a captura, se o passo não tem clipe).
    Arquivos: assets/app/video/<nome>-<tema>[-hd].webm|mp4 e <nome>-<tema>.jpg (poster). */
 (function () {
   "use strict";
@@ -9,7 +8,8 @@
   var conn = navigator.connection || {};
   var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   var probe = document.createElement("video");
-  var webm = !!(probe.canPlayType && probe.canPlayType('video/webm; codecs="vp9"'));
+  /* H.264 (mp4) primeiro: o VP9 por hardware falha em alguns drivers de vídeo (erro de decodificação no Chrome) */
+  var webm = !(probe.canPlayType && probe.canPlayType('video/mp4; codecs="avc1.42E01E"')) && !!(probe.canPlayType && probe.canPlayType('video/webm; codecs="vp9"'));
 
   var LIST = [
     { id: "mapa-mental", title: "Mapa mental", desc: "A IA monta o mapa do resumo em colmeia. Edite, guarde e baixe em PNG.", where: "Página › Mapa mental" },
@@ -313,8 +313,7 @@
   // hero e outros blocos com data-clip (o cartão tem a própria ligação abaixo)
   Array.prototype.forEach.call(document.querySelectorAll("[data-clip]:not(.clip-card)"), function (host) {
     var id = host.getAttribute("data-clip");
-    var isHero = host.classList.contains("hero-shot");
-    addMax(host, function (b) { if (isHero) openQueue(id, b); else openClip(id, b); }, "Ampliar o vídeo: " + (byId(id) ? byId(id).title : id));
+    addMax(host, function (b) { openClip(id, b); }, "Ampliar o vídeo: " + (byId(id) ? byId(id).title : id));
   });
 
   // cartões de "E tem mais": prévia no hover, modal no clique
@@ -351,21 +350,4 @@
     previews.forEach(function (p) { p.video.pause(); p.video.classList.remove("on"); p.video.removeAttribute("src"); });
   }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
-  // notebook 3D: ampliar o passo atual
-  var wrap = document.getElementById("laptop-wrap");
-  if (wrap) {
-    var steps = document.querySelectorAll("[data-story] .story-steps li");
-    addMax(wrap, function (b) {
-      var i = (window.HL && HL.story && HL.story.step >= 0) ? HL.story.step : 0;
-      var name = STEP_STILL[i] || STEP_STILL[0];
-      var li = steps[i];
-      if (byId(name) && li && li.getAttribute("data-video")) openClip(name, b);
-      else {
-        queue = null;
-        openModal(b);
-        showStillFor(name, li ? li.querySelector("h3").textContent : name, li ? li.querySelector("p").textContent : "");
-      }
-    }, "Ampliar a tela do app");
-    wrap.classList.add("has-max");
-  }
 })();

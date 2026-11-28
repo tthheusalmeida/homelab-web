@@ -145,7 +145,7 @@ h1, h2 { text-wrap: balance; }
 .hero { min-height: 100dvh; display: flex; align-items: center; padding: 110px var(--pad) 80px; position: relative; }
 .hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--veil) 0%, color-mix(in srgb, var(--veil) 55%, transparent) 42%, transparent 72%); }
 .hero-copy { max-width: min(560px, 40dvw); min-width: min(100%, 420px); position: relative; }
-.hero h1 { background: linear-gradient(180deg, var(--h1-from) 30%, var(--h1-to)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero h1 { font-size: clamp(30px, 4dvw, 76px); background: linear-gradient(180deg, var(--h1-from) 30%, var(--h1-to)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
 .center-row { justify-content: center; }
 
@@ -161,121 +161,6 @@ h1, h2 { text-wrap: balance; }
 .reveal { opacity: 0; transform: translateY(26px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
 .reveal.d1 { transition-delay: 0.1s; } .reveal.d2 { transition-delay: 0.2s; } .reveal.d3 { transition-delay: 0.3s; }
 .reveal.in { opacity: 1; transform: none; }
-
-/* ───────── História do notebook ───────── */
-.story { position: relative; height: 640dvh; }
-.story-sticky {
-  position: sticky; top: 0; height: 100dvh;
-  display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr);
-  align-items: center; gap: 28px;
-  padding: 72px var(--pad) 28px;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--veil) 55%, transparent), var(--veil));
-}
-.story-text h2 { margin-bottom: 20px; font-size: clamp(22px, 2.4vw, 32px); }
-.story-steps { list-style: none; padding: 0; display: grid; gap: 2px; align-content: start; }
-/* título e lista ficam fixos no topo e a lista reserva a altura do item aberto:
-   quando um recolhe e outro abre ao mesmo tempo, nada acima se mexe e o layout não "cai" */
-@media (min-width: 961px) {
-  .story-text { align-self: start; padding-top: max(0px, calc(50dvh - 280px - 72px)); }
-  .story-steps { min-height: calc(6 * 40px + 5 * 2px + 96px); }
-}
-.story-steps li {
-  --c: var(--accent);
-  cursor: pointer;
-  padding: 8px 0 8px 18px;
-  border-left: 2px solid var(--line);
-  opacity: 0.42;
-  transition: opacity 0.8s ease, border-color 0.8s ease;
-}
-.story-steps li h3 { font-size: 15px; }
-.story-steps li p { color: var(--muted); font-size: 13.5px; line-height: 1.5; min-height: 0; max-height: 0; overflow: hidden; opacity: 0; transition: max-height 0.9s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s ease, margin 0.9s cubic-bezier(0.4, 0, 0.2, 1); }
-.story-steps li.done { opacity: 0.7; border-color: var(--c); }
-.story-steps li.active { opacity: 1; border-color: var(--c); }
-.story-steps li.active h3 { color: var(--c); }
-.story-steps li:hover { opacity: 0.85; }
-.story-steps li:focus-visible, .progress-dots i:focus-visible { outline: 2px solid var(--c, var(--accent)); outline-offset: 3px; }
-.story-steps li.active p { max-height: 84px; opacity: 1; margin-top: 4px; }
-
-/* ───────── Notebook estilo MacBook + ambilight ───────── */
-@property --amb { syntax: "<color>"; inherits: true; initial-value: #22d3ee; }
-.laptop-wrap { --amb: #22d3ee; perspective: 2000px; display: flex; flex-direction: column; align-items: center; gap: 18px; min-width: 0; transition: --amb 1s var(--ease); }
-.laptop {
-  --ry: -6deg; --rx: 2deg;
-  --alu-a: #3a3d43; --alu-b: #1f2125; --alu-edge: rgba(255, 255, 255, 0.16);
-  position: relative; width: min(94%, 660px); zoom: 0.8; --open: 1;
-  transform-style: preserve-3d;
-  transform: rotateY(var(--ry)) rotateX(var(--rx));
-  will-change: transform;
-}
-:root[data-theme="light"] .laptop { --alu-a: #e6e8eb; --alu-b: #c3c8cf; --alu-edge: rgba(0, 0, 0, 0.18); }
-
-/* ambilight: a luz da tela vaza para trás, na cor do recurso atual */
-.ambi {
-  position: absolute; left: 1%; right: 1%; top: 1%;
-  aspect-ratio: 1360 / 820;
-  border-radius: 28px;
-  background: var(--amb);
-  filter: blur(58px);
-  opacity: calc(0.6 * var(--open));
-  transform: translateZ(-60px) scale(1.14);
-  pointer-events: none;
-}
-.ambi::after { content: ""; position: absolute; inset: 12% 8%; border-radius: 28px; background: var(--amb); filter: blur(24px); opacity: 0.8; animation: ambPulse 5s ease-in-out infinite; }
-@keyframes ambPulse { 50% { opacity: 0.38; } }
-:root[data-theme="light"] .ambi { opacity: calc(0.45 * var(--open)); }
-
-.lid {
-  position: relative; padding: 9px 9px 11px;
-  transform-origin: 50% 100%;
-  transform: rotateX(calc((1 - var(--open)) * -88deg));
-  border-radius: 15px 15px 3px 3px;
-  background: #050506;
-  border: 2px solid var(--alu-a);
-  box-shadow: 0 0 0 1px var(--alu-edge), 0 40px 90px -40px rgba(0, 0, 0, 0.7);
-}
-.lid::after { content: ""; position: absolute; inset: 0; z-index: 8; border-radius: inherit; pointer-events: none; opacity: calc(1 - var(--open) * 6); background: linear-gradient(180deg, var(--alu-a), var(--alu-b)); }
-.camera { position: absolute; top: 0; left: 50%; z-index: 6; width: 17%; height: 11px; transform: translateX(-50%); background: #050506; border-radius: 0 0 9px 9px; }
-.camera::after { content: ""; position: absolute; top: 3px; right: 22%; width: 4px; height: 4px; border-radius: 50%; background: #16233a; }
-.screen { position: relative; aspect-ratio: 1360 / 820; border-radius: 4px; overflow: hidden; background: var(--a-bg); }
-.shot { position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s ease; pointer-events: none; }
-.shot.is-active { opacity: 1; }
-.shot img { width: 100%; height: 100%; object-fit: cover; }
-.shot .t-light { display: none; }
-:root[data-theme="light"] .shot .t-dark { display: none; }
-:root[data-theme="light"] .shot .t-light { display: block; }
-.glare { position: absolute; inset: 0; pointer-events: none; z-index: 5; background: linear-gradient(115deg, rgba(255, 255, 255, 0.08) 0%, transparent 34%); }
-
-/* base: chanfro do alumínio + deck com teclado, tudo contido */
-.chin { position: relative; height: 9px; margin: 0 -0.5%; border-radius: 0 0 8px 8px; background: linear-gradient(180deg, var(--alu-a), var(--alu-b)); box-shadow: 0 0 0 1px var(--alu-edge); }
-.chin::after { content: ""; position: absolute; top: 0; left: 50%; width: 15%; height: 4px; transform: translateX(-50%); border-radius: 0 0 6px 6px; background: color-mix(in srgb, var(--alu-b) 70%, #000); }
-.deck-wrap { opacity: var(--open); perspective: 800px; margin: 0 -1%; height: 112px; }
-.deck {
-  position: relative; height: 204px; overflow: hidden;
-  padding: 14px 5.2% 0;
-  border-radius: 3px 3px 26px 26px;
-  background: linear-gradient(180deg, var(--alu-a), var(--alu-b));
-  box-shadow: 0 0 0 1px var(--alu-edge), inset 0 -3px 0 rgba(0, 0, 0, 0.18);
-  transform-origin: 50% 0; transform: rotateX(60deg);
-}
-.keys { display: grid; gap: 4px; }
-.krow { display: flex; gap: 4px; }
-.key { height: 14px; flex: 1 1 0; border-radius: 3px; background: #101114; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06), inset 0 -1px 0 rgba(0, 0, 0, 0.5); transition: background 0.3s, box-shadow 0.3s; }
-.krow:first-child .key { height: 8px; }
-.key.on { background: var(--amb); box-shadow: 0 0 12px var(--amb); }
-.trackpad { width: 38%; height: 54px; margin: 12px auto 0; border-radius: 6px; border: 1px solid var(--alu-edge); background: linear-gradient(180deg, color-mix(in srgb, var(--alu-b) 85%, #fff 8%), color-mix(in srgb, var(--alu-b) 92%, #000)); }
-.progress-dots { display: flex; gap: 12px; }
-.progress-dots i { cursor: pointer; width: 12px; height: 14px; background: color-mix(in srgb, var(--c, var(--accent)) 38%, var(--line-strong)); clip-path: var(--hex); transition: background 0.4s, transform 0.5s var(--ease); }
-.progress-dots i:hover { transform: scale(1.3); background: var(--c, var(--accent)); }
-.progress-dots i.on { background: var(--c, var(--accent)); transform: scale(1.4); }
-
-/* Notebook/tablet 3D (device3d.js): quando o WebGL funciona, ele substitui o notebook em CSS */
-.device3d { position: relative; width: min(100%, clamp(640px, 54dvw, 1180px)); aspect-ratio: 1.3; max-height: calc(100dvh - 150px); margin-inline: auto; height: 0; overflow: hidden; opacity: 0; }
-.device3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.ambi3d { position: absolute; left: 16%; right: 16%; top: 14%; height: 44%; border-radius: 40px; background: var(--amb, #22d3ee); filter: blur(64px); opacity: calc(0.5 * var(--open, 0)); transition: background 1s var(--ease); pointer-events: none; }
-:root[data-theme="light"] .ambi3d { opacity: calc(0.38 * var(--open, 0)); }
-.laptop-wrap.d3 .device3d { height: auto; overflow: visible; opacity: 1; }
-.laptop-wrap.d3 .laptop { display: none; }
-@media (max-width: 620px) { .device3d { aspect-ratio: 1.5; } }
 
 /* ───────── Colmeia de hexágonos (o que resolve, IA, recursos) ───────── */
 .honey { --hw: clamp(190px, 15.5dvw, 360px); --gap: 5px; --hpoly: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); display: flex; flex-direction: column; width: fit-content; margin-inline: auto; }
@@ -453,18 +338,11 @@ h1, h2 { text-wrap: balance; }
 /* ───────── Responsivo ───────── */
 @media (max-width: 960px) {
   .nav-links { display: none; }
-  .story { height: 560dvh; }
-  .story-sticky { grid-template-columns: 1fr; align-content: center; gap: 18px; padding-top: 70px; }
-  .story-text h2 { display: none; }
-  .story-steps li { display: none; opacity: 1; padding-left: 14px; }
-  .story-steps li.active { display: block; transform: none; }
   .two-col, .split { grid-template-columns: 1fr; gap: 36px; }
   .split .honey { margin-inline: auto; }
   .honey { --hw: min(31vw, 270px); }
   .honey.sm { --hw: min(25vw, 190px); }
   .honey.md { --hw: min(26vw, 211px); }
-  .laptop { width: min(88%, 660px); }
-  .deck-wrap { perspective: 1200px; }
   .hexcell p { font-size: 11px; } .hexcell h3 { font-size: 13px; }
   .flow { grid-template-columns: 1fr; gap: 14px; max-width: 360px; margin-inline: auto; }
   .step { padding-bottom: 6px; }
@@ -492,15 +370,6 @@ h1, h2 { text-wrap: balance; }
   .hero { align-items: flex-end; padding-bottom: 96px; }
   .btn { width: 100%; }
   .cta-row { width: 100%; }
-  /* Celular: em vez do notebook, a tela do app numa moldura de tablet (sem base nem teclado, nada cortado) */
-  .laptop { --ry: 0deg !important; --rx: 0deg !important; zoom: 1; width: 100%; transform: none !important; }
-  .chin, .deck-wrap { display: none; }
-  .lid { padding: 11px; border-radius: 22px; transform: none !important; }
-  .lid::after { display: none; }
-  .camera { top: 4px; width: 5px; height: 5px; border-radius: 50%; }
-  .camera::after { display: none; }
-  .screen { border-radius: 12px; }
-  .ambi { border-radius: 26px; transform: translateZ(0) scale(1.08); filter: blur(40px); }
   .footer { padding: 48px 0 84px; }
   .foot-grid { grid-template-columns: 1fr 1fr; gap: 34px 20px; }
   .foot-grid > :first-child, .foot-grid > :last-child { grid-column: 1 / -1; }
@@ -518,8 +387,7 @@ h1, h2 { text-wrap: balance; }
   .hexn .hf { transform: none; }
   .hexflow .cell { fill-opacity: 0.9; stroke: var(--accent); }
   .flow * { animation: none !important; }
-  .cursor, .final-fallback, .ambi::after, .btn-flow .arr { animation: none; }
-  .shot, .story-steps li { transition: none; }
+  .cursor, .final-fallback, .btn-flow .arr { animation: none; }
 }
 
 /* ───────── Voltar ao topo: hexágono fixo com o progresso da página ───────── */
@@ -553,17 +421,7 @@ h1, h2 { text-wrap: balance; }
 
 /* ───────── Hero: o app já na primeira dobra ───────── */
 .hero { gap: 48px; justify-content: space-between; }
-.hero-shot { position: relative; flex: 0 1 560px; min-width: 0; margin: 0; border: 1px solid var(--line-strong); border-radius: 14px; overflow: hidden; background: var(--surface); box-shadow: 0 30px 80px -24px rgba(0, 0, 0, 0.6), 0 0 90px -30px var(--accent); }
-.hero-shot-bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; border-bottom: 1px solid var(--line-strong); font: 500 11px var(--mono); color: var(--muted); }
-.hero-shot-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); }
-.hero-shot-bar span { margin-left: 8px; }
-.hero-shot-screen { position: relative; aspect-ratio: 1040 / 627; background: var(--a-bg, #111); }
-.hero-shot-screen img, .hero-shot-screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-.hero-shot-screen img.t-light { display: none; }
-:root[data-theme="light"] .hero-shot-screen img.t-dark { display: none; }
-:root[data-theme="light"] .hero-shot-screen img.t-light { display: block; }
-.hero-shot-screen video { opacity: 0; transition: opacity 0.5s ease; }
-.hero-shot-screen video.on { opacity: 1; }
+.hero-stage { flex: 0 1 560px; min-width: 0; aspect-ratio: 1040 / 627; pointer-events: none; }
 
 /* ───────── "Onde fica" nos detalhes ───────── */
 
@@ -595,8 +453,8 @@ h1, h2 { text-wrap: balance; }
 .clip-card:hover .clip-play { transform: scale(1.12); }
 .clip-thumb video.on ~ .clip-play { opacity: 0; }
 .clip-body h3 { font-size: clamp(16px, 1.15dvw, 22px); margin-bottom: 4px; }
-.clip-body p { color: var(--muted); font-size: clamp(13.5px, 0.95dvw, 17px); line-height: 1.5; }
-.where { display: inline-block; margin-top: 8px; font: 500 11px/1.3 var(--mono); color: var(--accent); letter-spacing: 0.02em; }
+.clip-body p { color: var(--muted); font-size: clamp(13.5px, 0.95dvw, 17px); line-height: 1.5; min-height: 3em; }
+.where { display: block; margin: 0 0 8px; font: 500 11px/1.3 var(--mono); color: var(--accent); letter-spacing: 0.02em; }
 .more-row { list-style: none; padding: 0; margin-top: clamp(28px, 4dvh, 52px); padding-top: clamp(20px, 3dvh, 36px); border-top: 1px solid var(--line-strong); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 1.6dvw, 32px); }
 .more-row li { position: relative; padding-left: 30px; }
 .more-row li::before { content: ""; position: absolute; left: 0; top: 3px; width: 16px; height: 18px; background: var(--accent); clip-path: var(--hex); }
@@ -604,13 +462,11 @@ h1, h2 { text-wrap: balance; }
 .more-row p { color: var(--muted); font-size: clamp(13px, 0.9dvw, 16px); line-height: 1.5; }
 
 /* ───────── Botão de ampliar (hexágono, aparece no hover) ───────── */
-.hero-shot, .laptop-wrap { position: relative; }
 .max-btn { position: absolute; top: 12px; right: 12px; z-index: 6; display: grid; place-items: center; width: 42px; height: 48px; padding: 0; border: 0; cursor: pointer; background: var(--accent); color: var(--accent-ink); clip-path: var(--hex); opacity: 0; transform: scale(0.8); transition: opacity 0.25s ease, transform 0.35s var(--ease), background 0.2s; }
 .max-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .max-btn:hover { background: color-mix(in srgb, var(--accent) 80%, #fff); transform: scale(1.1); }
 .max-btn:focus-visible { opacity: 1; transform: scale(1); outline: 2px solid var(--text); outline-offset: 2px; }
-.hero-shot:hover > .max-btn, .clip-media:hover > .max-btn, .clip-media:focus-within > .max-btn, .laptop-wrap:hover > .max-btn { opacity: 1; transform: scale(1); }
-.laptop-wrap > .max-btn { top: 6%; right: 6%; }
+.clip-media:hover > .max-btn, .clip-media:focus-within > .max-btn { opacity: 1; transform: scale(1); }
 @media (hover: none) { .max-btn { opacity: 0.92; transform: scale(0.9); } }
 
 /* ───────── Modal do vídeo ───────── */
@@ -682,8 +538,13 @@ body:has(dialog[open]) { overflow: hidden; }
   .section { min-height: auto; }
 }
 @media (max-width: 620px) {
-  .clips-grid { grid-template-columns: 1fr; gap: 22px; }
-  .hero-shot { display: block; flex: none; width: 100%; margin-top: 8px; }
+  /* "E tem mais" no celular: os cartões empilham conforme a rolagem (cada um gruda no topo, um pouco abaixo do anterior) */
+  .clips-grid { display: block; }
+  .clip-card { --i: 0; position: sticky; top: calc(76px + var(--i) * 18px); margin-bottom: 26px; padding: 12px 12px 16px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 18px; box-shadow: 0 -10px 28px -18px rgba(0, 0, 0, 0.55), 0 18px 40px -24px rgba(0, 0, 0, 0.5); }
+  .clip-card:nth-child(2) { --i: 1; } .clip-card:nth-child(3) { --i: 2; } .clip-card:nth-child(4) { --i: 3; } .clip-card:nth-child(5) { --i: 4; } .clip-card:nth-child(6) { --i: 5; }
+  .clip-card:last-child { margin-bottom: 0; }
+  .clip-card:hover .clip-media, .clip-card:focus-within .clip-media { transform: none; box-shadow: none; }
+  .hero-stage { flex: none; width: 100%; aspect-ratio: 16 / 10; }
   .hero { flex-direction: column; align-items: stretch; justify-content: flex-end; gap: 28px; }
 }
 @media (prefers-reduced-motion: reduce) { .vmodal[open] { animation: none; } .faq summary::after, .max-btn { transition: none; } }
@@ -703,26 +564,11 @@ body:has(dialog[open]) { overflow: hidden; }
   /* celular: o vídeo vem primeiro, logo abaixo do menu; o texto fica embaixo e a seção é preenchida */
   .hero { justify-content: flex-end; gap: 2rem; padding-top: 108px; padding-bottom: 48px; }
   .hero::before { display: none; }
-  .hero-shot { order: -1; margin-top: 0; z-index: 1; }
-}
-@media (max-width: 960px) {
-  .story-text h2 { display: block; font-size: clamp(20px, 5.4dvw, 28px); margin-bottom: 10px; }
+  .hero-stage { order: -1; }
 }
 
 /* FAQ: a lista tem altura fixa (a do item mais alto aberto), para abrir e fechar não empurrar o resto da página */
 .faq { min-height: var(--faq-min, 0); }
-
-/* Celular: título de "recursos", depois o notebook (com os hexágonos de progresso) e por fim o texto do passo */
-@media (max-width: 960px) {
-  .story-text { display: contents; }
-  .story-text .eyebrow { order: 0; margin-bottom: -8px; }
-  .story-text h2 { order: 1; }
-  .laptop-wrap { order: 2; }
-  .story-steps { order: 3; }
-  .hero-prog { display: block; }
-}
-.hero-prog { display: none; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: color-mix(in srgb, var(--accent) 22%, transparent); z-index: 2; }
-.hero-prog i { display: block; height: 100%; width: 0; background: var(--accent); }
 
 /* ───────── Identificação da empresa e links legais no rodapé ───────── */
 .footer .company { display: grid; gap: 3px; font-style: normal; font-size: 13px; margin-bottom: 12px; overflow-wrap: anywhere; }
@@ -730,3 +576,4 @@ body:has(dialog[open]) { overflow: hidden; }
 .footer .company a { color: var(--accent); }
 .foot-legal { display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: center; }
 .foot-legal a:hover, .foot-legal .linklike:hover { color: var(--accent); }
+
