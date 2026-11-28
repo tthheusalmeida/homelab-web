@@ -140,9 +140,9 @@
       document.createTextNode("."),
     ]);
 
-    var reject = button("Rejeitar tudo", "reject", "btn hx btn-primary cc-btn");
-    var accept = button("Aceitar tudo", "accept", "btn hx btn-primary cc-btn");
-    var save = button("Salvar escolhas", "save", "btn hx btn-primary cc-btn");
+    var reject = button("Rejeitar tudo", "reject", "btn hx btn-primary btn-sm cc-btn");
+    var accept = button("Aceitar tudo", "accept", "btn hx btn-primary btn-sm cc-btn");
+    var save = button("Salvar escolhas", "save", "btn hx btn-primary btn-sm cc-btn");
     save.hidden = !showPanel;
     var custom = button("Personalizar", "custom", "linklike cc-custom");
     custom.setAttribute("aria-expanded", showPanel ? "true" : "false");
@@ -160,10 +160,9 @@
 
     root = el("div", { class: "cc", role: "dialog", "aria-modal": "false", "aria-labelledby": "cc-title", "aria-describedby": "cc-text" }, [
       el("div", { class: "cc-body" }, [
-        el("h2", { id: "cc-title", text: "Sua privacidade" }),
-        text,
+        el("div", { class: "cc-head" }, [el("h2", { id: "cc-title", text: "Sua privacidade" }), text]),
         panel,
-        el("div", { class: "cc-actions" }, [reject, accept, save, custom]),
+        el("div", { class: "cc-actions" }, [custom, reject, accept, save]),
       ]),
     ]);
     document.body.appendChild(root);
