@@ -35,3 +35,6 @@ docs/                     decisões e como publicar
 docker run --rm -v "$PWD":/app -w /app php:8.3-cli php tests/run.php   # testes (sem chaves)
 tools/dev.sh                                                          # site + API em localhost:8080
 ```
+
+## Licença
+O código fica visível por transparência, mas **não é de uso livre**: está sob a [PolyForm Strict 1.0.0](LICENSE) (leitura e uso não comercial; sem cópia, modificação ou redistribuição). O que é de terceiros (three.js, fontes, ícones) mantém a licença própria: veja [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

@@ -180,3 +180,12 @@ test('when reading the AI section, should show the logo of each provider', funct
         ok(str_contains($html, "assets/ia/$logo.png") && is_file("$siteDir/assets/ia/$logo.png"), "logo $logo");
     }
 });
+test('when reading the license, should be PolyForm Strict and never claim MIT or open source for our own code', function () use ($read, $siteDir) {
+    $license = (string) file_get_contents(dirname($siteDir) . '/LICENSE');
+    ok(str_contains($license, 'PolyForm Strict License 1.0.0') && str_contains($license, 'Required Notice:'), 'LICENSE PolyForm Strict');
+    ok(is_file(dirname($siteDir) . '/THIRD_PARTY_NOTICES.md'), 'THIRD_PARTY_NOTICES.md');
+    foreach (['index.html', 'termos/index.html', 'privacidade/index.html', 'contato/index.html'] as $rel) {
+        $html = $read($rel);
+        ok(!preg_match('/licen[çc]a MIT|c[óo]digo aberto/i', $html), "$rel ainda fala em MIT ou código aberto");
+    }
+});

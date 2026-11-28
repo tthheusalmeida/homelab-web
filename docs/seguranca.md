@@ -37,7 +37,7 @@ O repositório é **público**. Por isso a segurança nunca depende de alguém n
 
 ## O que continua sendo só dissuasão
 
-O app é de código aberto: quem recompilar o app pode remover o bloqueio local. A resposta assinada impede editar o arquivo de plano, e a cota no servidor impede gerar sem internet, mas não existe proteção total contra quem altera o próprio executável.
+O código do app fica visível no GitHub (licença PolyForm Strict, que não permite copiar nem modificar, mas isso não impede ninguém tecnicamente): quem recompilar o app pode remover o bloqueio local. A resposta assinada impede editar o arquivo de plano, e a cota no servidor impede gerar sem internet, mas não existe proteção total contra quem altera o próprio executável.
 
 ## Quando trocar o PHP por um servidor Node/Worker separado
 
