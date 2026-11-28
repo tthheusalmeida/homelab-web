@@ -5,7 +5,7 @@
   /* Estado compartilhado com main.js (existe mesmo sem WebGL) */
   var HL = (window.HL = window.HL || {});
   HL.palette = [0x22d3ee, 0x38bdf8, 0xa78bfa, 0xf472b6, 0xfbbf24, 0x34d399];
-  HL.state = { dark: true };
+  HL.state = { dark: document.documentElement.getAttribute("data-theme") !== "light" };
   HL.setTheme = function (dark) { HL.state.dark = dark; if (HL.applyTheme) HL.applyTheme(); };
 
   var canvas = document.getElementById("bg");
