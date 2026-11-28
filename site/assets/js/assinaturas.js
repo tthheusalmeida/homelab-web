@@ -2,6 +2,10 @@
 import { api, configured, logout, onUser, setText, show } from "./account.js";
 import { snack } from "./snackbar.js";
 
+/* A página sempre abre no topo: sem isso o navegador devolve a rolagem de antes (ao recarregar), e parece que a página já começou "descida". */
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+window.scrollTo(0, 0);
+
 const status = new URLSearchParams(location.search).get("status");
 const fmtDate = (s) => new Date(s * 1000).toLocaleDateString("pt-BR");
 const fmtMoney = (cents, cur) => (cents / 100).toLocaleString("pt-BR", { style: "currency", currency: String(cur).toUpperCase() });
@@ -156,11 +160,31 @@ async function withdraw(btn) {
   }
 }
 
+/* Foto da conta Google dentro de um hexágono; sem foto (ou se falhar), a inicial do e-mail. */
+function renderAvatar(user) {
+  const box = document.getElementById("avatar");
+  const img = document.getElementById("avatar-img");
+  const initial = document.getElementById("avatar-initial");
+  const letter = ((user.displayName || user.email || "?").trim()[0] || "?").toUpperCase();
+  const who = document.getElementById("who");
+  who.title = user.email || "";
+  who.setAttribute("aria-label", "Conta: " + (user.email || ""));
+  initial.textContent = letter;
+  initial.hidden = false;
+  img.hidden = true;
+  box.hidden = false;
+  if (!user.photoURL) return;
+  img.onload = () => { img.hidden = false; initial.hidden = true; };
+  img.onerror = () => { img.hidden = true; initial.hidden = false; };
+  img.src = user.photoURL;
+}
+
 if (!configured) { renderSignedOut(); } else {
   onUser((user) => {
     show("userbar", Boolean(user));
     if (!user) return renderSignedOut();
     setText("user", user.email || "");
+    renderAvatar(user);
     start();
   });
   document.getElementById("subscribe").addEventListener("click", (e) => go("/checkout", e.currentTarget, "Não foi possível abrir o pagamento. Tente de novo."));

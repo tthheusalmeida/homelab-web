@@ -18,6 +18,17 @@ body.has-header:not(.has-footer) { display: block; place-items: normal; padding:
 .has-header .acc { margin: 0 auto; padding: 32px 16px 56px; width: min(932px, 100%); }
 .acc-userbar span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .acc-brand { display: inline-flex; align-items: center; gap: 10px; justify-content: center; font-weight: 700; font-size: 17px; }
+/* Só a foto aparece; ao passar o mouse (ou tocar/focar) o e-mail surge à esquerda da foto, da direita para a esquerda. */
+.acc-who { display: flex; align-items: center; cursor: default; border-radius: 10px; outline-offset: 4px; }
+.acc-who:focus-visible { outline: 2px solid var(--accent); }
+.acc-who #user { display: flex; justify-content: flex-end; max-width: 0; margin-right: 0; opacity: 0; transform: translateX(12px); transition: max-width 0.5s cubic-bezier(0.4, 0, 0.2, 1), margin-right 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+.acc-who:hover #user, .acc-who:focus #user, .acc-who:focus-within #user { max-width: min(280px, 50vw); margin-right: 10px; opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .acc-who #user { transition: none; } }
+.avatar-hex { position: relative; flex: none; contain: layout size; width: 34px; height: 39px; display: grid; place-items: center; background: var(--accent); clip-path: var(--hex); }
+.avatar-hex[hidden] { display: none; }
+.avatar-hex img, .avatar-hex b { grid-area: 1 / 1; width: calc(100% - 4px); height: calc(100% - 4px); clip-path: var(--hex); object-fit: cover; display: block; }
+.avatar-hex b { display: grid; place-items: center; background: var(--surface); color: var(--accent); font: 700 14px var(--mono); }
+.avatar-hex [hidden] { display: none; }
 .acc-userbar { display: flex; align-items: center; gap: 14px; font-size: 13px; color: var(--muted); }
 .acc-link { background: none; border: 0; padding: 4px 0; font: 600 13px var(--sans); color: var(--text); cursor: pointer; border-bottom: 1px solid var(--line-strong); transition: border-color 0.3s var(--ease), color 0.3s; }
 .acc-link:hover { border-color: var(--accent); color: var(--accent); }

@@ -20,7 +20,10 @@
   <header class="acc-header">
     <a class="acc-brand" href="/"><img src="/assets/icon.png" alt="" width="28" height="28" /> HomeLab</a>
     <div class="acc-userbar" id="userbar" hidden>
-      <span id="user"></span>
+      <div class="acc-who" id="who" tabindex="0" role="group">
+        <span id="user"></span>
+        <div class="avatar-hex" id="avatar" hidden><img id="avatar-img" alt="" width="32" height="37" referrerpolicy="no-referrer" hidden /><b id="avatar-initial" aria-hidden="true"></b></div>
+      </div>
       <button class="acc-link" id="logout" type="button">Sair</button>
     </div>
   </header>
