@@ -12,7 +12,11 @@ use Homelab\Route;
 use Homelab\UsageQuota;
 use Homelab\UserRepository;
 
-/** Consome 1 da cota diária de um recurso. Contada no servidor: gerar com limite exige internet. */
+/**
+ * Reserva 1 criação do dia (contada no servidor: gerar com limite exige internet). Devolve o `reservation` que o app
+ * confirma em /usage/complete quando o pipeline termina ou devolve em /usage/release se ele falha. 429 se a cota do
+ * dia acabou; 409 se já há uma criação em andamento.
+ */
 final class UsageRoute implements Route
 {
     public function __construct(private UserRepository $users, private UsageQuota $quota, private Entitlement $entitlement, private Plans $plans, private Compliance $compliance)
@@ -39,7 +43,10 @@ final class UsageRoute implements Route
         if ($ent['plan'] === 'expired') {
             return new Response(403, ['error' => 'plan_expired']);
         }
-        $result = $this->quota->consume($identity['uid'], $feature, $this->plans->dailyLimit($ent['plan'], $feature), $now);
-        return new Response($result['allowed'] ? 200 : 429, $result['allowed'] ? $result : ['error' => 'quota_exceeded'] + $result);
+        $result = $this->quota->reserve($identity['uid'], $feature, $this->plans->dailyLimit($ent['plan']), $now);
+        if ($result['allowed']) {
+            return new Response(200, ['reservation' => $result['reservation'], 'used' => $result['used'], 'limit' => $result['limit']]);
+        }
+        return new Response($result['reason'] === 'job_in_progress' ? 409 : 429, ['error' => $result['reason'], 'used' => $result['used'], 'limit' => $result['limit']]);
     }
 }

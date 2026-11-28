@@ -68,8 +68,10 @@ test('when accepted prices are empty, should still accept the active price', fun
     $p = new Plans(new Config(['stripe' => ['proPriceActive' => 'price_x']]));
     eq(['price_x'], $p->acceptedPriceIds());
 });
-test('when the feature is unknown, should refuse a daily limit', function () use ($plans) {
-    throws(InvalidArgumentException::class, fn () => $plans->dailyLimit('trial', 'hack'));
+test('when the plan is the trial, should allow one creation a day; Pro none limited; expired none', function () use ($plans) {
+    eq(1, $plans->dailyLimit('trial'));
+    eq(null, $plans->dailyLimit('pro'));
+    eq(0, $plans->dailyLimit('expired'));
 });
 
 test('when verifying a Stripe webhook with the right secret, should return the event', function () {
@@ -135,23 +137,69 @@ test('when a user is created, should store the record under the Firebase uid', f
     (new UserRepository($store))->ensure(['uid' => 'u1', 'email' => 'ana@example.com'], NOW);
     eq(NOW, $store->get('users/u1')['data']['trialStartedAt']);
 });
-test('when consuming past the daily limit, should refuse', function () {
+test('when the trial already used its creation, should refuse the next one', function () {
     $repo = new UsageQuota(new MemoryStore());
-    eq(true, $repo->consume('u_a', 'summary', 1, NOW)['allowed']);
-    eq(false, $repo->consume('u_a', 'summary', 1, NOW)['allowed']);
+    $r = $repo->reserve('u_a', 'summary', 1, NOW);
+    $repo->complete('u_a', $r['reservation']);
+    eq(false, $repo->reserve('u_a', 'summary', 1, NOW)['allowed']);
 });
 test('when a new day starts in Sao Paulo, should reset the quota', function () {
     $repo = new UsageQuota(new MemoryStore());
-    $repo->consume('u_a', 'summary', 1, NOW);          // 31/12 21:00 em São Paulo
-    eq(true, $repo->consume('u_a', 'summary', 1, NOW + 4 * 3600)['allowed']); // 01/01 01:00 em São Paulo
+    $r = $repo->reserve('u_a', 'summary', 1, NOW); // 31/12 21:00 em São Paulo
+    $repo->complete('u_a', $r['reservation']);
+    eq(true, $repo->reserve('u_a', 'summary', 1, NOW + 4 * 3600)['allowed']); // 01/01 01:00 em São Paulo
 });
 test('when 02:30 UTC, should still be the previous day in Sao Paulo', function () {
     eq('20251231', UsageQuota::dayKey(NOW + 2 * 3600 + 1800));
 });
-test('when limits are per feature, should not share quota between features', function () {
+test('when the trial has one creation a day, should count every feature together', function () {
     $repo = new UsageQuota(new MemoryStore());
-    $repo->consume('u_a', 'summary', 1, NOW);
-    eq(true, $repo->consume('u_a', 'mindmap', 1, NOW)['allowed']);
+    $first = $repo->reserve('u_a', 'summary', 1, NOW);
+    eq(true, $first['allowed']);
+    $repo->complete('u_a', $first['reservation']);
+    eq('quota_exceeded', $repo->reserve('u_a', 'mindmap', 1, NOW)['reason']);
+});
+test('when a creation is in progress, should refuse another one even with quota left', function () {
+    $repo = new UsageQuota(new MemoryStore());
+    $repo->reserve('u_a', 'summary', 2, NOW);
+    eq('job_in_progress', $repo->reserve('u_a', 'mindmap', 2, NOW)['reason']);
+});
+test('when a creation is released, should give the quota back and allow trying again', function () {
+    $repo = new UsageQuota(new MemoryStore());
+    $r = $repo->reserve('u_a', 'summary', 1, NOW);
+    eq(true, $repo->release('u_a', $r['reservation']));
+    eq(0, $repo->usageToday('u_a', NOW)['used']);
+    eq(true, $repo->reserve('u_a', 'summary', 1, NOW)['allowed']);
+});
+test('when a creation is completed, should keep it counted and stop blocking', function () {
+    $repo = new UsageQuota(new MemoryStore());
+    $r = $repo->reserve('u_a', 'summary', 2, NOW);
+    eq(true, $repo->complete('u_a', $r['reservation']));
+    eq(['used' => 1, 'inProgress' => false], $repo->usageToday('u_a', NOW));
+    eq(true, $repo->reserve('u_a', 'mindmap', 2, NOW)['allowed']);
+});
+test('when closing the same reservation twice, should change nothing the second time', function () {
+    $repo = new UsageQuota(new MemoryStore());
+    $r = $repo->reserve('u_a', 'summary', 1, NOW);
+    eq(true, $repo->release('u_a', $r['reservation']));
+    eq(false, $repo->release('u_a', $r['reservation']));
+    eq(false, $repo->complete('u_a', $r['reservation']));
+    eq(0, $repo->usageToday('u_a', NOW)['used']);
+});
+test('when the reservation id is malformed or unknown, should refuse to close it', function () {
+    $repo = new UsageQuota(new MemoryStore());
+    eq(false, $repo->release('u_a', '../x'));
+    eq(false, $repo->release('u_a', '20251231.0123456789abcdef'));
+});
+test('when a reservation is never closed, should stop blocking after the expiry', function () {
+    $repo = new UsageQuota(new MemoryStore());
+    $repo->reserve('u_a', 'summary', 2, NOW);
+    eq(true, $repo->reserve('u_a', 'mindmap', 2, NOW + UsageQuota::RESERVATION_TTL_SECONDS + 1)['allowed']);
+});
+test('when there is no limit (Pro), should never block on an open reservation', function () {
+    $repo = new UsageQuota(new MemoryStore());
+    eq(true, $repo->reserve('u_a', 'summary', null, NOW)['allowed']);
+    eq(true, $repo->reserve('u_a', 'summary', null, NOW)['allowed']);
 });
 test('when a subscription event is older than the saved one, should ignore it', function () {
     $store = new MemoryStore();

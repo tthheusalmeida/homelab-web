@@ -41,18 +41,13 @@ final class MeRoute implements Route
         $used = $this->quota->usageToday($key, $now);
         $legal = $this->compliance->status($user);
 
-        $quotas = [];
-        foreach (Plans::DAILY_FEATURES as $feature) {
-            $quotas[$feature] = ['limit' => $this->plans->dailyLimit($ent['plan'], $feature), 'used' => $used[$feature] ?? 0];
-        }
-
         $body = [
             'plan' => $ent['plan'],
             'trialEndsAt' => $ent['trialEndsAt'],
             'proValidUntil' => $ent['proValidUntil'],
             'cancelsAtPeriodEnd' => $ent['cancelsAtPeriodEnd'],
             'permissions' => $ent['permissions'],
-            'quotas' => $quotas,
+            'daily' => ['limit' => $this->plans->dailyLimit($ent['plan']), 'used' => $used['used'], 'inProgress' => $used['inProgress']],
             'terms' => ['currentVersion' => $legal['termsVersion'], 'accepted' => $legal['termsAccepted'], 'acceptedAt' => $legal['termsAcceptedAt']],
             'age' => ['required' => $legal['ageRequired'], 'verified' => $legal['ageVerified']],
             'withdrawalUntil' => $this->withdrawal->eligibleUntil($user, $now),

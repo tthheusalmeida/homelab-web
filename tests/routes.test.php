@@ -53,17 +53,48 @@ test('when /me answers, should include a signature the app can verify with the p
     eq('trial', $signed['plan']);
     eq('ana@example.com', $signed['email']);
 });
-test('when /me is the trial, should list one use per day for each feature', function () use ($me) {
-    $q = $me(makeApp())->body['quotas'];
-    eq(['limit' => 1, 'used' => 0], $q['summary']);
-    eq(5, count($q));
+test('when /me is the trial, should show one creation a day and none in progress', function () use ($me) {
+    eq(['limit' => 1, 'used' => 0, 'inProgress' => false], $me(makeApp())->body['daily']);
 });
 
-test('when the trial user uses a feature once, should allow and then block', function () use ($call) {
+test('when the trial user reserves a creation, should answer with a reservation and then block', function () use ($call) {
     $app = makeApp();
     withTerms($app);
+    $first = $call($app, authed('POST', '/usage', 'ana@example.com', '{"feature":"summary"}'));
+    eq(200, $first->status);
+    eq(true, is_string($first->body['reservation']));
+    $second = $call($app, authed('POST', '/usage', 'ana@example.com', '{"feature":"mindmap"}'));
+    eq(409, $second->status);
+    eq('job_in_progress', $second->body['error']);
+});
+test('when the creation finishes, should keep the day used and answer 429 for another one', function () use ($call, $me) {
+    $app = makeApp();
+    withTerms($app);
+    $reservation = $call($app, authed('POST', '/usage', 'ana@example.com', '{"feature":"summary"}'))->body['reservation'];
+    eq(200, $call($app, authed('POST', '/usage/complete', 'ana@example.com', json_encode(['reservation' => $reservation])))->status);
+    $r = $call($app, authed('POST', '/usage', 'ana@example.com', '{"feature":"infographic"}'));
+    eq(429, $r->status);
+    eq('quota_exceeded', $r->body['error']);
+    eq(['limit' => 1, 'used' => 1, 'inProgress' => false], $me($app)->body['daily']);
+});
+test('when the creation fails and is released, should let the user try again the same day', function () use ($call, $me) {
+    $app = makeApp();
+    withTerms($app);
+    $reservation = $call($app, authed('POST', '/usage', 'ana@example.com', '{"feature":"summary"}'))->body['reservation'];
+    eq(['limit' => 1, 'used' => 1, 'inProgress' => true], $me($app)->body['daily']);
+    eq(200, $call($app, authed('POST', '/usage/release', 'ana@example.com', json_encode(['reservation' => $reservation])))->status);
+    eq(['limit' => 1, 'used' => 0, 'inProgress' => false], $me($app)->body['daily']);
     eq(200, $call($app, authed('POST', '/usage', 'ana@example.com', '{"feature":"summary"}'))->status);
-    eq(429, $call($app, authed('POST', '/usage', 'ana@example.com', '{"feature":"summary"}'))->status);
+});
+test('when another user closes a reservation, should not change the owner usage', function () use ($call, $me) {
+    $app = makeApp();
+    withTerms($app);
+    $reservation = $call($app, authed('POST', '/usage', 'ana@example.com', '{"feature":"summary"}'))->body['reservation'];
+    $call($app, authed('POST', '/usage/release', 'bia@example.com', json_encode(['reservation' => $reservation])));
+    eq(true, $me($app)->body['daily']['inProgress']);
+});
+test('when closing without a reservation, should answer 400', function () use ($call) {
+    eq(400, $call(makeApp(), authed('POST', '/usage/release', 'ana@example.com', '{}'))->status);
 });
 test('when the feature is invalid, should answer 400', function () use ($call) {
     eq(400, $call(makeApp(), authed('POST', '/usage', 'ana@example.com', '{"feature":"drop table"}'))->status);
@@ -79,7 +110,7 @@ test('when the user is pro, should allow unlimited uses', function () use ($call
     $me($app);
     $hook($app, subscriptionEvent('customer.subscription.created', 'ana@example.com', PRICE_NEW));
     for ($i = 0; $i < 5; $i++) {
-        eq(200, $call($app, authed('POST', '/usage', 'ana@example.com', '{"feature":"summary"}'))->status);
+        eq(200, $call($app, authed('POST', '/usage', 'ana@example.com', '{"feature":"summary"}'))->status); // Pro não trava com reserva aberta
     }
 });
 

@@ -4,9 +4,11 @@ Mesmo domínio do site, sem CORS. Rotas autenticadas exigem `Authorization: Bear
 
 | Rota | Auth | O que faz |
 |---|---|---|
-| `GET /api/me` | sim | Cria o registro no primeiro acesso (inicia o trial) e devolve plano, datas, permissões, cota do dia, `terms`, `age`, `withdrawalUntil` e `signed` (Ed25519, com `termsOk` e `ageOk`) |
+| `GET /api/me` | sim | Cria o registro no primeiro acesso (inicia o trial) e devolve plano, datas, permissões, `daily` (`limit`, `used`, `inProgress`), `terms`, `age`, `withdrawalUntil` e `signed` (Ed25519, com `termsOk` e `ageOk`) |
 | `GET /api/plans` | não | Preço do Pro lido do Stripe (cache de 1 h) e dias de trial |
-| `POST /api/usage` `{feature}` | sim | Consome 1 da cota diária (`summary`, `infographic`, `mindmap`, `videoTranscription`, `videoSummary`). 429 se acabou, 403 se o trial acabou ou `terms_required`/`age_required` |
+| `POST /api/usage` `{feature}` | sim | **Reserva** 1 criação do dia (`summary`, `infographic`, `mindmap`, `videoTranscription`, `videoSummary`) e devolve `reservation`. 429 `quota_exceeded` se a cota do dia acabou, 409 `job_in_progress` se já há uma criação em andamento, 403 se o trial acabou ou `terms_required`/`age_required` |
+| `POST /api/usage/complete` `{reservation}` | sim | O pipeline terminou: a criação fica contada e a reserva deixa de travar |
+| `POST /api/usage/release` `{reservation}` | sim | O pipeline falhou ou foi cancelado: devolve a criação ao dia (o usuário tenta de novo). Idempotente |
 | `POST /api/checkout` | sim | Cria a sessão de pagamento (com o aviso de renovação e arrependimento junto do botão); devolve `{url}` do Stripe. 409 se já é Pro, 403 `terms_required`/`age_required` |
 | `POST /api/portal` | sim | Abre o portal do Stripe (trocar cartão, faturas, cancelar). 404 sem assinatura |
 | `POST /api/refund` | sim | Desistência em até 7 dias (CDC, art. 49): reembolso integral + cancelamento imediato. 403 `withdrawal_period_over`, 409 `already_withdrawn`, 404 sem assinatura |
@@ -15,7 +17,7 @@ Mesmo domínio do site, sem CORS. Rotas autenticadas exigem `Authorization: Bear
 | `POST /api/webhook` | assinatura do Stripe | Atualiza a assinatura no Firestore |
 
 ## Planos
-- **Trial:** 7 dias a partir do primeiro login; precisa de internet todo dia (resposta assinada vale 1 dia); 1 uso por dia de cada recurso.
+- **Trial:** 7 dias a partir do primeiro login; precisa de internet todo dia (resposta assinada vale 1 dia); **1 criação por dia no total** (qualquer recurso), uma de cada vez: a reserva expira sozinha em 2 h se o app fechar no meio.
 - **Pro:** sem limite diário; resposta assinada vale até 30 dias offline; mantém 3 dias de tolerância se o pagamento atrasar.
 - **Expirado:** sem permissões de gerar (o app continua abrindo o que já existe, localmente).
 

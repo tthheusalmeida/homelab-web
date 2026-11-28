@@ -11,7 +11,10 @@ final class Plans
     public const PRO_OFFLINE_DAYS = 30;
     public const TRIAL_ONLINE_SECONDS = 86400;
 
-    /** Recursos com cota diária no trial: 1 por dia cada. */
+    /** Criações por dia no trial, somando todos os recursos, e uma de cada vez. */
+    public const TRIAL_DAILY_CREATIONS = 1;
+
+    /** Recursos que contam como criação (cota diária no trial). */
     public const DAILY_FEATURES = ['summary', 'infographic', 'mindmap', 'videoTranscription', 'videoSummary'];
 
     public const TRIAL_PERMISSIONS = ['summary.create', 'infographic.create', 'mindmap.create', 'video.transcribe', 'video.summarize'];
@@ -55,13 +58,10 @@ final class Plans
     }
 
     /** Limite diário por recurso; null = sem limite. */
-    public function dailyLimit(string $plan, string $feature): ?int
+    public function dailyLimit(string $plan): ?int
     {
-        if (!in_array($feature, self::DAILY_FEATURES, true)) {
-            throw new \InvalidArgumentException('unknown feature');
-        }
         return match ($plan) {
-            'trial' => 1,
+            'trial' => self::TRIAL_DAILY_CREATIONS,
             'pro' => null,
             default => 0,
         };

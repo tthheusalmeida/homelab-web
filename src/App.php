@@ -10,6 +10,7 @@ use Homelab\Routes\PlansRoute;
 use Homelab\Routes\PortalRoute;
 use Homelab\Routes\RefundRoute;
 use Homelab\Routes\TermsRoute;
+use Homelab\Routes\UsageCloseRoute;
 use Homelab\Routes\UsageRoute;
 use Homelab\Routes\WebhookRoute;
 use Homelab\Store\DocumentStore;
@@ -52,6 +53,8 @@ final class App
             new MeRoute($users, $quota, $entitlement, $plans, $signer, $compliance, $withdrawal),
             new PlansRoute(new PriceCatalog($plans, $stripe, $cache)),
             new UsageRoute($users, $quota, $entitlement, $plans, $compliance),
+            new UsageCloseRoute($quota, '/usage/complete', false),
+            new UsageCloseRoute($quota, '/usage/release', true),
             new CheckoutRoute($users, $entitlement, $plans, $stripe, $siteUrl, $compliance, $config->get('stripe.requireTermsConsent', false) === true),
             new PortalRoute($users, $stripe, $siteUrl),
             new RefundRoute($users, $subscriptions, $withdrawal, $stripe),
