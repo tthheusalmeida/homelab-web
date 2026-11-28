@@ -13,9 +13,9 @@ use Homelab\UsageQuota;
 use Homelab\UserRepository;
 
 /**
- * Reserva 1 criação do dia (contada no servidor: gerar com limite exige internet). Devolve o `reservation` que o app
+ * Reserva 1 criação do dia, do recurso pedido (contada no servidor: gerar com limite exige internet). Devolve o `reservation` que o app
  * confirma em /usage/complete quando o pipeline termina ou devolve em /usage/release se ele falha. 429 se a cota do
- * dia acabou; 409 se já há uma criação em andamento.
+ * recurso no dia acabou; 409 se já há uma criação em andamento.
  */
 final class UsageRoute implements Route
 {

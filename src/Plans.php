@@ -11,7 +11,7 @@ final class Plans
     public const PRO_OFFLINE_DAYS = 30;
     public const TRIAL_ONLINE_SECONDS = 86400;
 
-    /** Criações por dia no trial, somando todos os recursos, e uma de cada vez. */
+    /** Criações por dia, de cada recurso, no trial (uma de cada vez). */
     public const TRIAL_DAILY_CREATIONS = 1;
 
     /** Recursos que contam como criação (cota diária no trial). */
@@ -57,7 +57,7 @@ final class Plans
         };
     }
 
-    /** Limite diário por recurso; null = sem limite. */
+    /** Limite diário de cada recurso; null = sem limite. */
     public function dailyLimit(string $plan): ?int
     {
         return match ($plan) {

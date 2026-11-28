@@ -47,7 +47,7 @@ final class MeRoute implements Route
             'proValidUntil' => $ent['proValidUntil'],
             'cancelsAtPeriodEnd' => $ent['cancelsAtPeriodEnd'],
             'permissions' => $ent['permissions'],
-            'daily' => ['limit' => $this->plans->dailyLimit($ent['plan']), 'used' => $used['used'], 'inProgress' => $used['inProgress']],
+            'daily' => ['limit' => $this->plans->dailyLimit($ent['plan']), 'used' => $used['used'], 'byFeature' => $used['byFeature'], 'inProgress' => $used['inProgress']],
             'terms' => ['currentVersion' => $legal['termsVersion'], 'accepted' => $legal['termsAccepted'], 'acceptedAt' => $legal['termsAcceptedAt']],
             'age' => ['required' => $legal['ageRequired'], 'verified' => $legal['ageVerified']],
             'withdrawalUntil' => $this->withdrawal->eligibleUntil($user, $now),

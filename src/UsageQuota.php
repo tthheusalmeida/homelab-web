@@ -8,7 +8,7 @@ use Homelab\Store\DocumentStore;
 /**
  * Cota diária de criações: usage/{chave}_{dia}. O dia vira à meia-noite de São Paulo.
  *
- * A cota é de **criações no total** (qualquer recurso) e funciona como reserva: o app reserva ao começar,
+ * A cota é **por recurso** (no trial, 1 de cada: resumo, infográfico, mapa mental, transcrição e resumo de vídeo) e funciona como reserva: o app reserva ao começar,
  * confirma quando o pipeline termina e devolve se ele falhar (o usuário tenta de novo sem perder o dia).
  * Enquanto há uma reserva aberta nenhuma outra começa, então não dá para rodar dois jobs e furar o limite.
  * Reserva que ninguém confirma nem devolve (app fechado no meio) expira sozinha.
@@ -40,7 +40,7 @@ final class UsageQuota
             $doc = $this->store->get($path);
             $counts = $this->counts($doc);
             $pending = $this->livePending($doc, $now);
-            $used = array_sum($counts);
+            $used = $counts[$feature] ?? 0;
             if ($limit !== null && $pending !== []) {
                 return ['allowed' => false, 'reason' => 'job_in_progress', 'reservation' => null, 'used' => $used, 'limit' => $limit];
             }
@@ -69,11 +69,16 @@ final class UsageQuota
         return $this->close($key, $reservation, true);
     }
 
-    /** @return array{used:int,inProgress:bool} */
+    /** @return array{used:int,byFeature:array<string,int>,inProgress:bool} */
     public function usageToday(string $key, int $now): array
     {
         $doc = $this->store->get($this->path($key, self::dayKey($now)));
-        return ['used' => array_sum($this->counts($doc)), 'inProgress' => $this->livePending($doc, $now) !== []];
+        $counts = $this->counts($doc);
+        $byFeature = [];
+        foreach (Plans::DAILY_FEATURES as $feature) {
+            $byFeature[$feature] = $counts[$feature] ?? 0;
+        }
+        return ['used' => array_sum($byFeature), 'byFeature' => $byFeature, 'inProgress' => $this->livePending($doc, $now) !== []];
     }
 
     private function close(string $key, string $reservation, bool $refund): bool

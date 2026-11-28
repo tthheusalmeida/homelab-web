@@ -152,12 +152,16 @@ test('when a new day starts in Sao Paulo, should reset the quota', function () {
 test('when 02:30 UTC, should still be the previous day in Sao Paulo', function () {
     eq('20251231', UsageQuota::dayKey(NOW + 2 * 3600 + 1800));
 });
-test('when the trial has one creation a day, should count every feature together', function () {
+test('when the trial has one creation a day of each feature, should count every feature on its own', function () {
     $repo = new UsageQuota(new MemoryStore());
     $first = $repo->reserve('u_a', 'summary', 1, NOW);
     eq(true, $first['allowed']);
     $repo->complete('u_a', $first['reservation']);
-    eq('quota_exceeded', $repo->reserve('u_a', 'mindmap', 1, NOW)['reason']);
+    eq('quota_exceeded', $repo->reserve('u_a', 'summary', 1, NOW)['reason']);
+    $other = $repo->reserve('u_a', 'mindmap', 1, NOW);
+    eq(true, $other['allowed']);
+    $repo->complete('u_a', $other['reservation']);
+    eq(['summary' => 1, 'infographic' => 0, 'mindmap' => 1, 'videoTranscription' => 0, 'videoSummary' => 0], $repo->usageToday('u_a', NOW)['byFeature']);
 });
 test('when a creation is in progress, should refuse another one even with quota left', function () {
     $repo = new UsageQuota(new MemoryStore());
@@ -175,7 +179,9 @@ test('when a creation is completed, should keep it counted and stop blocking', f
     $repo = new UsageQuota(new MemoryStore());
     $r = $repo->reserve('u_a', 'summary', 2, NOW);
     eq(true, $repo->complete('u_a', $r['reservation']));
-    eq(['used' => 1, 'inProgress' => false], $repo->usageToday('u_a', NOW));
+    $today = $repo->usageToday('u_a', NOW);
+    eq(1, $today['used']);
+    eq(false, $today['inProgress']);
     eq(true, $repo->reserve('u_a', 'mindmap', 2, NOW)['allowed']);
 });
 test('when closing the same reservation twice, should change nothing the second time', function () {
