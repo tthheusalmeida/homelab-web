@@ -20,3 +20,7 @@
 .company a { color: var(--accent); }
 .legal-card.company { gap: 4px; font-size: 15px; }
 .legal-card.company strong { font-size: 17px; }
+
+/* Nomes de arquivo e caminhos em destaque */
+.legal code { font-family: var(--mono); font-size: 0.88em; color: var(--text); background: color-mix(in srgb, var(--accent) 10%, transparent); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; }
+.legal strong code { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
