@@ -5,8 +5,47 @@ declare(strict_types=1);
 $root = dirname(__DIR__);
 $skip = ['/.git/', '/private-dev/', '/tests/', '/docs/'];
 
+/**
+ * Padrões do .gitignore (sem negações). A auditoria olha só o que o Git versiona: arquivos ignorados, como o
+ * `.env.local` de desenvolvimento (que guarda as chaves de teste de cada um), nunca vão ao repositório.
+ * @return array<int,string>
+ */
+$gitIgnorePatterns = (static function () use ($root): array {
+    $lines = file($root . '/.gitignore', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [];
+    $patterns = [];
+    foreach ($lines as $line) {
+        $line = trim($line);
+        if ($line === '' || $line[0] === '#' || $line[0] === '!') {
+            continue;
+        }
+        $patterns[] = trim($line, '/');
+    }
+    return $patterns;
+})();
+
+/** O caminho (relativo, com `/` na frente) é ignorado por algum padrão do .gitignore? @param array<int,string> $patterns */
+function isGitIgnored(string $rel, array $patterns): bool
+{
+    $path = trim($rel, '/');
+    $segments = explode('/', $path);
+    foreach ($patterns as $pattern) {
+        if (str_contains($pattern, '/')) {
+            if (fnmatch($pattern, $path) || str_starts_with($path, $pattern . '/')) {
+                return true;
+            }
+            continue;
+        }
+        foreach ($segments as $segment) {
+            if (fnmatch($pattern, $segment)) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
 /** @return array<int,string> */
-$files = (static function () use ($root, $skip): array {
+$files = (static function () use ($root, $skip, $gitIgnorePatterns): array {
     $out = [];
     $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS));
     foreach ($it as $f) {
@@ -16,6 +55,9 @@ $files = (static function () use ($root, $skip): array {
             if (str_contains($rel . '/', $s) || str_contains($rel, $s)) {
                 continue 2;
             }
+        }
+        if (isGitIgnored($rel, $gitIgnorePatterns)) {
+            continue;
         }
         if (preg_match('/\.(png|jpg|ico|woff2?)$/i', $p) === 1) {
             continue;
@@ -33,6 +75,15 @@ test('when scanning tracked files, should find no private keys or live API secre
             ok(preg_match($re, $text) !== 1, "possível segredo em $rel");
         }
     }
+});
+test('when scanning for secrets, should skip only what git ignores and still read the tracked files', function () use ($files, $gitIgnorePatterns) {
+    ok(isGitIgnored('/.env.local', $gitIgnorePatterns), '.env.local é ignorado pelo git');
+    ok(isGitIgnored('/private-dev/config.php', $gitIgnorePatterns), 'a pasta private-dev é ignorada');
+    ok(isGitIgnored('/config.php', $gitIgnorePatterns), 'config.php é ignorado');
+    ok(!isGitIgnored('/src/Plans.php', $gitIgnorePatterns), 'código versionado não é ignorado');
+    ok(!isGitIgnored('/site/index.html', $gitIgnorePatterns), 'a página pública não é ignorada');
+    ok(in_array('/src/Plans.php', $files, true), 'os arquivos versionados continuam na varredura');
+    ok(!in_array('/.env.local', $files, true), 'o .env.local fica fora da varredura');
 });
 test('when listing the public site folder, should contain no PHP', function () use ($files) {
     foreach ($files as $rel) {
