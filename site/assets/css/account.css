@@ -102,7 +102,9 @@ body.has-header:not(.has-footer) { display: block; place-items: normal; padding:
 }
 .acc-status.hx, .acc-status.hx:hover { --hx-line: var(--st-line, var(--line)); }
 .acc-status[data-state="pro"] { --tone: var(--accent); --st-line: color-mix(in srgb, var(--accent) 60%, transparent); --hx-fill: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
-.acc-status[data-state="trial"], .acc-status[data-state="cancel"] { --tone: #f5b942; --st-line: color-mix(in srgb, #f5b942 55%, transparent); --hx-fill: color-mix(in srgb, #f5b942 6%, var(--surface)); }
+/* Teste grátis: cinza, discreto. O amarelo fica só para o aviso de assinatura cancelada. */
+.acc-status[data-state="trial"] { --tone: var(--muted); --st-line: color-mix(in srgb, var(--muted) 55%, transparent); --hx-fill: color-mix(in srgb, var(--muted) 6%, var(--surface)); }
+.acc-status[data-state="cancel"] { --tone: #f5b942; --st-line: color-mix(in srgb, #f5b942 55%, transparent); --hx-fill: color-mix(in srgb, #f5b942 6%, var(--surface)); }
 .acc-dot { flex: none; width: 16px; height: 18px; background: var(--tone); clip-path: var(--hex); transition: background 0.5s var(--ease); }
 .acc-status[data-state="pro"] .acc-dot, .acc-status[data-state="loading"] .acc-dot { animation: accPulse 2.2s ease-in-out infinite; }
 .acc-status-text { display: grid; gap: 2px; min-width: 0; }

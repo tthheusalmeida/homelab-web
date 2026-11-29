@@ -123,6 +123,12 @@ test('when reading the checkout page, should show renewal and withdrawal terms r
     }
     ok(str_contains($html, 'id="withdraw-btn"'), 'botão de desistência no mesmo canal da compra');
 });
+test('when reading the account status colors, should paint the trial gray and keep amber only for a canceled plan', function () use ($read) {
+    $css = $read('assets/css/account.css');
+    ok(str_contains($css, '.acc-status[data-state="trial"] { --tone: var(--muted);'), 'teste grátis em cinza');
+    ok(!preg_match('/data-state="trial"[^{]*\{[^}]*#f5b942/', $css), 'o teste não usa amarelo');
+    ok(str_contains($css, '.acc-status[data-state="cancel"] { --tone: #f5b942;'), 'cancelado segue em amarelo de aviso');
+});
 test('when reading the sign-in page, should ask for explicit terms acceptance with an unchecked box', function () use ($read) {
     $html = $read('entrar/index.html');
     ok(str_contains($html, 'id="terms-check"') && !preg_match('/id="terms-check"[^>]*\schecked/', $html), 'caixa de aceite começa desmarcada');
