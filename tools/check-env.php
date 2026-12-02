@@ -10,7 +10,7 @@ function check(string $label, bool $pass, string $hint = ''): void
     $ok = $ok && $pass;
     echo ($pass ? '[ok]   ' : '[FALHA]') . ' ' . $label . ($pass || $hint === '' ? '' : "  -> $hint") . "\n";
 }
-check('PHP >= 8.2 (' . PHP_VERSION . ')', version_compare(PHP_VERSION, '8.2.0', '>='), 'escolha a versão no hPanel');
+check('PHP >= 8.6 (' . PHP_VERSION . ')', version_compare(PHP_VERSION, '8.6.0', '>='), 'escolha a versão no hPanel');
 foreach (['openssl', 'curl', 'sodium', 'json', 'mbstring'] as $ext) {
     check("extensão $ext", extension_loaded($ext), 'peça ao suporte ou ative no hPanel');
 }

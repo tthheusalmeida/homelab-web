@@ -73,3 +73,13 @@ test('when checking the account scripts, should never write server data with inn
         ok(!str_contains((string) file_get_contents(dirname(__DIR__) . "/site/assets/js/$js.js"), 'innerHTML'), "innerHTML em $js.js");
     }
 });
+
+test('when checking the PHP version, should run tests, CI and dev tools on PHP 8.6 and nowhere on an older image', function () {
+    $root = dirname(__DIR__);
+    foreach (['.github/workflows/tests.yml', '.github/workflows/deploy.yml', 'tools/dev.sh', 'tools/dev.ps1', 'README.md', 'CLAUDE.md'] as $rel) {
+        $text = (string) file_get_contents("$root/$rel");
+        ok(!preg_match('/php:8\.[0-5]-/', $text), "$rel ainda usa uma imagem PHP anterior à 8.6");
+    }
+    ok(str_contains((string) file_get_contents("$root/.github/workflows/tests.yml"), 'php:8.6-cli'), 'CI sem php:8.6-cli');
+    ok(str_contains((string) file_get_contents("$root/tools/check-env.php"), "'8.6.0'"), 'check-env.php precisa exigir PHP 8.6');
+});

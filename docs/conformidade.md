@@ -52,5 +52,5 @@ Além disso: páginas `/termos/`, `/privacidade/`, `/arrependimento/`, `/contato
 - Sigilo: as regras do Firestore negam tudo ao cliente e só o servidor (conta de serviço) grava. Ninguém lê isso por rota. Só entregue a autoridade mediante ordem judicial.
 
 ## Como testar
-- Automático: `docker run --rm -v "$PWD":/app -w /app php:8.3-cli php tests/run.php` (inclui `tests/compliance.test.php` e `tests/site.test.php`).
+- Automático: `docker run --rm -v "$PWD":/app -w /app php:8.6-cli php tests/run.php` (inclui `tests/compliance.test.php` e `tests/site.test.php`).
 - Manual: roteiro em `docs/chaves-e-testes.md`, seção "Conformidade".

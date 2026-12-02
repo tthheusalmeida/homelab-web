@@ -3,9 +3,9 @@
 ## 1. Testes automáticos (não precisam de nenhuma chave nem de internet)
 
 ```
-docker run --rm -v "$PWD":/app -w /app php:8.3-cli php tests/run.php
+docker run --rm -v "$PWD":/app -w /app php:8.6-cli php tests/run.php
 ```
-(com PHP 8.2+ instalado: `php tests/run.php`). Hoje são **92 testes**, todos no formato `when <situação>, should <resultado>`:
+(com PHP 8.6 instalado: `php tests/run.php`). Hoje são **175 testes**, todos no formato `when <situação>, should <resultado>`:
 
 | Arquivo | O que cobre |
 |---|---|
@@ -27,7 +27,7 @@ Tudo abaixo é grátis. `localhost` já vale como domínio autorizado no Firebas
 | `STRIPE_SECRET_KEY` | Stripe (modo **teste**) → Desenvolvedores → Chaves de API → criar **chave restrita** (Checkout Sessions e Billing Portal: escrita; Prices, Customers, Subscriptions: leitura) |
 | `STRIPE_WEBHOOK_SECRET` | aparece ao rodar `stripe listen` (veja abaixo), começa com `whsec_` |
 | `STRIPE_PRO_PRICE_ACTIVE` | Stripe → Catálogo de produtos → criar "CognIA Pro" com preço recorrente mensal → copiar o `price_...` |
-| `SIGNING_SECRET_KEY` | `docker run --rm -v "$PWD":/app -w /app php:8.3-cli php tools/gen-signing-keys.php` (a linha SECRET; a PUBLIC vai para o app depois) |
+| `SIGNING_SECRET_KEY` | `docker run --rm -v "$PWD":/app -w /app php:8.6-cli php tools/gen-signing-keys.php` (a linha SECRET; a PUBLIC vai para o app depois) |
 
 Opcional: `STRIPE_PRO_PRICES_ACCEPTED` (ids antigos separados por vírgula) e `SITE_URL=http://localhost:8080`.
 

@@ -19,7 +19,7 @@ docs/                     decisões e como publicar
 
 - **Front:** HTML, CSS e JavaScript puros, sem etapa de build.
 - **Idiomas:** português na raiz (padrão) e inglês em `/en/`. Veja `docs/idiomas.md`.
-- **Back:** PHP 8+ (versão escolhida no hPanel da hospedagem).
+- **Back:** PHP 8.6 (versão escolhida no hPanel da hospedagem; os testes e o CI rodam em `php:8.6-cli`).
 - **Dados:** Firebase (Auth e Firestore). **Pagamento:** Stripe.
 - **Segredos:** nunca neste repositório (ele é público). Veja `docs/seguranca.md` e `docs/chaves-e-testes.md`.
 
@@ -35,7 +35,7 @@ docs/                     decisões e como publicar
 ## Rodar
 
 ```
-docker run --rm -v "$PWD":/app -w /app php:8.3-cli php tests/run.php   # testes (sem chaves)
+docker run --rm -v "$PWD":/app -w /app php:8.6-cli php tests/run.php   # testes (sem chaves)
 tools/dev.sh                                                          # site + API em localhost:8080
 ```
 

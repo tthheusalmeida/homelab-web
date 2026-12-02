@@ -25,8 +25,8 @@ jobs:
       REMOTE_ROOT: ${{ vars.REMOTE_ROOT }}   # ex.: /home/u123456789/domains/seudominio.com
     steps:
       - uses: actions/checkout@v4
-      - name: Tests (o deploy só segue se passarem)
-        run: php tests/run.php
+      - name: Tests em PHP 8.6 (o deploy só segue se passarem)
+        run: docker run --rm -v "$PWD":/app -w /app php:8.6-cli php tests/run.php
       - name: Dados da empresa preenchidos (barra o deploy com *_DEFAULT no site)
         run: php tools/check-company.php
       - name: Gerar config.php a partir dos secrets

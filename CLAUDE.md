@@ -3,17 +3,17 @@
 Site público do CognIA: landing, login com Google, área de assinaturas e a API PHP que valida o plano do app desktop. O repositório é **público**: nenhuma chave entra aqui. Visão geral em `README.md`; chaves e testes em `docs/chaves-e-testes.md`; segurança em `docs/seguranca.md`; leis (cookies, termos, arrependimento, logs de acesso) em `docs/conformidade.md`.
 
 ## Regras
-- Front em HTML/CSS/JS puros (sem build). API em PHP 8.3 sem Composer. Textos em português; código e commits em inglês (Conventional Commits).
+- Front em HTML/CSS/JS puros (sem build). API em PHP 8.6 sem Composer. Textos em português; código e commits em inglês (Conventional Commits).
 - Segredos só em `.env.local` (ignorado pelo Git) ou nos secrets do GitHub. Nunca em `site/`, nos testes ou nos logs. `tests/audit.test.php` barra isso.
 - Só `api/index.php` é PHP público; o resto (`src/`, `config.php`) fica fora de `public_html`.
 - Idiomas: português na raiz, inglês em `/en/` (páginas à mão, mesmos `id` e scripts). Texto novo em script vai em `t("...")` com a tradução em `assets/js/i18n.js`; mudou uma página, mude a gêmea. Detalhes em `docs/idiomas.md`.
 - Princípios: uma responsabilidade por classe, dependência por interface injetada, rota e guard novos entram por registro em `src/App.php`.
-- Todo código novo vem com teste (`when <situação>, should <resultado>`). Rodar: `docker run --rm -v "$PWD":/app -w /app php:8.3-cli php tests/run.php` (hoje 174 testes).
+- Todo código novo vem com teste (`when <situação>, should <resultado>`). Rodar: `docker run --rm -v "$PWD":/app -w /app php:8.6-cli php tests/run.php` (hoje 175 testes).
 - Commit e push só quando o usuário pedir.
 
 ## Estado (2026-11-25)
 - Landing pronta e aprovada (visual).
-- API, `/entrar`, `/assinaturas`, workflows e docs feitos; 174 testes passando; refatoração SOLID feita (`UserRepository`, `SubscriptionRepository`, `UsageQuota`, `WebhookVerifier`, `Guard`).
+- API, `/entrar`, `/assinaturas`, workflows e docs feitos; 175 testes passando; refatoração SOLID feita (`UserRepository`, `SubscriptionRepository`, `UsageQuota`, `WebhookVerifier`, `Guard`).
 - **Nada foi validado com serviços reais**: Firebase, Stripe e Hostinger. As páginas foram vistas só num Chromium headless (prints), não num navegador de uso real.
 - Firebase: projeto criado; usuário estava criando a conta de serviço (papel só Cloud Datastore User), a chave JSON e o `.env.local`.
 - Stripe: deixado para depois (usar `rk_test_placeholder`, `whsec_placeholder`, `price_placeholder` no `.env.local` para testar só o login).

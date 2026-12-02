@@ -10,4 +10,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: PHP tests (sem segredos e sem rede)
-        run: php tests/run.php
+        run: docker run --rm -v "$PWD":/app -w /app php:8.6-cli php tests/run.php
