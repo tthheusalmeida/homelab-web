@@ -26,7 +26,7 @@ Tudo abaixo é grátis. `localhost` já vale como domínio autorizado no Firebas
 | `FIREBASE_SERVICE_ACCOUNT_B64` | Console do Google Cloud → IAM → Contas de serviço → criar conta com **só** o papel *Cloud Datastore User* → Chaves → criar JSON → `base64 -w0 arquivo.json` |
 | `STRIPE_SECRET_KEY` | Stripe (modo **teste**) → Desenvolvedores → Chaves de API → criar **chave restrita** (Checkout Sessions e Billing Portal: escrita; Prices, Customers, Subscriptions: leitura) |
 | `STRIPE_WEBHOOK_SECRET` | aparece ao rodar `stripe listen` (veja abaixo), começa com `whsec_` |
-| `STRIPE_PRO_PRICE_ACTIVE` | Stripe → Catálogo de produtos → criar "HomeLab Pro" com preço recorrente mensal → copiar o `price_...` |
+| `STRIPE_PRO_PRICE_ACTIVE` | Stripe → Catálogo de produtos → criar "CognIA Pro" com preço recorrente mensal → copiar o `price_...` |
 | `SIGNING_SECRET_KEY` | `docker run --rm -v "$PWD":/app -w /app php:8.3-cli php tools/gen-signing-keys.php` (a linha SECRET; a PUBLIC vai para o app depois) |
 
 Opcional: `STRIPE_PRO_PRICES_ACCEPTED` (ids antigos separados por vírgula) e `SITE_URL=http://localhost:8080`.

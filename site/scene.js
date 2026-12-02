@@ -1,4 +1,4 @@
-/* Cena 3D de fundo: o logo do HomeLab (três hexágonos) sobre um campo de colmeia animado. */
+/* Cena 3D de fundo: o logo do CognIA (três hexágonos) sobre um campo de colmeia animado. */
 (function () {
   "use strict";
 

@@ -1,4 +1,4 @@
-# Avisos de terceiros (site e API do HomeLab)
+# Avisos de terceiros (site e API do CognIA)
 
 O código deste repositório está sob a licença PolyForm Strict 1.0.0 (arquivo `LICENSE`). Os itens abaixo **não** são nossos: vêm de terceiros e mantêm as licenças deles.
 
