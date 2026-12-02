@@ -23,8 +23,8 @@
     var root = document.createElement("div");
     root.className = "hslider" + (honey.classList.contains("sm") ? " hs-sm" : "");
     root.setAttribute("role", "region");
-    root.setAttribute("aria-roledescription", "carrossel");
-    root.setAttribute("aria-label", honey.getAttribute("aria-label") || "Itens");
+    root.setAttribute("aria-roledescription", window.i18n.t("carrossel"));
+    root.setAttribute("aria-label", honey.getAttribute("aria-label") || window.i18n.t("Itens"));
     var viewport = el("div", "hs-viewport");
     var track = el("div", "hs-track");
     var dotsBox = el("div", "hs-dots");
@@ -32,7 +32,7 @@
     for (var i = 0; i < n; i++) {
       var d = el("button", "hs-dot");
       d.type = "button";
-      d.setAttribute("aria-label", "Ir para o item " + (i + 1) + " de " + n);
+      d.setAttribute("aria-label", window.i18n.t("Ir para o item {i} de {n}", { i: i + 1, n: n }));
       d.addEventListener("click", goTo.bind(null, i));
       dotsBox.appendChild(d);
       dots.push(d);

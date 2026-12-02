@@ -58,8 +58,8 @@ test('when every page loads, should include the consent banner and the cookie pr
 });
 test('when reading the consent script, should give reject and accept the same button style', function () use ($read) {
     $js = $read('assets/js/consent.js');
-    preg_match('/button\("Rejeitar tudo", "reject", "([^"]+)"\)/', $js, $reject);
-    preg_match('/button\("Aceitar tudo", "accept", "([^"]+)"\)/', $js, $accept);
+    preg_match('/button\(t\("Rejeitar tudo"\), "reject", "([^"]+)"\)/', $js, $reject);
+    preg_match('/button\(t\("Aceitar tudo"\), "accept", "([^"]+)"\)/', $js, $accept);
     ok(isset($reject[1], $accept[1]), 'botões Rejeitar tudo e Aceitar tudo');
     eq($accept[1], $reject[1], 'classes de Rejeitar e Aceitar');
 });

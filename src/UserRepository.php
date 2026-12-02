@@ -18,15 +18,25 @@ final class UserRepository
         return preg_match('/^[A-Za-z0-9]{1,128}$/', $key) === 1;
     }
 
-    /** @param array{uid:string,email:string} $identity @return array<string,mixed> */
-    public function ensure(array $identity, int $now): array
+    /**
+     * @param array{uid:string,email:string} $identity
+     * @param array<string,string> $signup de onde veio (Signup::fromRequest): origem do site, região e moeda de cobrança
+     * @return array<string,mixed>
+     */
+    public function ensure(array $identity, int $now, array $signup = []): array
     {
         $key = $identity['uid'];
         $found = $this->store->get('users/' . $key);
         if ($found !== null) {
+            // campo ausente (ex.: a primeira chamada veio do app, sem cabeçalhos) é preenchido na primeira vez que aparece; depois nunca muda
+            $missing = array_diff_key($signup, $found['data']);
+            if ($missing !== []) {
+                $this->store->merge('users/' . $key, $missing);
+                $found['data'] += $missing;
+            }
             return $found['data'];
         }
-        $data = ['email' => $identity['email'], 'trialStartedAt' => $now, 'createdAt' => $now];
+        $data = ['email' => $identity['email'], 'trialStartedAt' => $now, 'createdAt' => $now] + $signup;
         if (!$this->store->create('users/' . $key, $data)) {
             $found = $this->store->get('users/' . $key); // outra requisição criou primeiro
             return $found['data'] ?? $data;

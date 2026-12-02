@@ -20,14 +20,14 @@ Mesmo domínio do site, sem CORS. Rotas autenticadas exigem `Authorization: Bear
 - **Expirado:** sem permissões de gerar (o app continua abrindo o que já existe, localmente).
 
 ## Dados no Firestore (só o servidor lê e grava)
-- `users/{uid do Firebase}`: e-mail, `trialStartedAt`, `stripeCustomerId`, `subscription` (`status`, `priceId`, `currentPeriodEnd`, `cancelAtPeriodEnd`, `startedAt`, `eventCreated`), `termsVersion`, `termsAcceptedAt`, `ageVerified` (`method`, `at`) e `withdrawal` (`subscriptionId`, `at`).
+- `users/{uid do Firebase}`: e-mail, `signupOrigin` (`pt`/`en`, cabeçalho `X-Site-Lang`), `signupRegion` (`br`/`other`, cabeçalho `X-Site-Region`, pelo fuso do navegador) e `billingCurrency` (`brl` no Brasil, `usd` fora): gravados uma vez no primeiro acesso e nunca mudam (o Stripe não troca a moeda de um cliente); vão ao Stripe como metadata da assinatura, `trialStartedAt`, `stripeCustomerId`, `subscription` (`status`, `priceId`, `currentPeriodEnd`, `cancelAtPeriodEnd`, `startedAt`, `eventCreated`), `termsVersion`, `termsAcceptedAt`, `ageVerified` (`method`, `at`) e `withdrawal` (`subscriptionId`, `at`).
 - `usage/{chave}_{AAAAMMDD}`: contadores do dia (fuso de São Paulo).
 - `stripeCustomers/{cus_...}`: aponta para o usuário.
 - `accessLogs/{id}`: registro de acesso (IP, data e hora, rota, status, uid) com `expireAt` (TTL do Firestore, 186 dias). Ver `docs/conformidade.md`.
 - `consents/{id}`: escolha do banner de cookies (sem dado pessoal).
 
 ## Preços (sem mexer em código)
-`STRIPE_PRO_PRICE_ACTIVE` = preço dos **novos** checkouts. `STRIPE_PRO_PRICES_ACCEPTED` = todos os ids que valem como Pro (inclua os antigos ao trocar de preço, senão quem já assina perde o Pro). O site e o checkout leem o valor do Stripe por esse id.
+`STRIPE_PRO_PRICE_ACTIVE` = preço dos **novos** checkouts. `STRIPE_PRO_PRICES_ACCEPTED` = todos os ids que valem como Pro (inclua os antigos ao trocar de preço, senão quem já assina perde o Pro). O site e o checkout leem o valor do Stripe por esse id. `STRIPE_PRO_PRICE_ACTIVE_USD` (opcional) é o preço em **dólar** dos novos checkouts de quem se cadastrou fora do Brasil; sem ele, todos pagam em real. `/api/plans` devolve `pro` (real) e `proUsd`.
 
 ## Para a fase do app (ainda não feita)
 O app guarda o `refresh_token` (recebido em `127.0.0.1` pela página `/entrar`), troca por ID tokens em `securetoken.googleapis.com` com a chave web do Firebase, chama `/api/me` e confere `signed` com a chave **pública** Ed25519 embutida.

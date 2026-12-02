@@ -22,7 +22,7 @@ export function logout() { return signOut(auth); }
 
 /** Chama a API com o ID token do usuário. Nunca manda a chave ou o preço: o servidor decide. */
 export async function api(path, { method = "GET", body } = {}) {
-  const headers = { Accept: "application/json" };
+  const headers = { Accept: "application/json", "X-Site-Lang": (window.i18n || {}).lang || "pt", "X-Site-Region": (window.i18n || {}).region ? window.i18n.region() : "other" }; // versão do site e região: o servidor grava no cadastro e daí define a moeda (real no Brasil, dólar fora)
   const user = auth.currentUser;
   if (user) headers.Authorization = "Bearer " + (await user.getIdToken());
   if (body !== undefined) headers["Content-Type"] = "application/json";

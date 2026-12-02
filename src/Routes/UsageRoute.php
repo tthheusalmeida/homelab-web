@@ -9,6 +9,7 @@ use Homelab\Plans;
 use Homelab\Request;
 use Homelab\Response;
 use Homelab\Route;
+use Homelab\Signup;
 use Homelab\UsageQuota;
 use Homelab\UserRepository;
 
@@ -30,7 +31,7 @@ final class UsageRoute implements Route
         if (!is_string($feature) || !in_array($feature, Plans::DAILY_FEATURES, true)) {
             return new Response(400, ['error' => 'invalid_feature']);
         }
-        $user = $this->users->ensure($identity, $now);
+        $user = $this->users->ensure($identity, $now, Signup::fromRequest($request));
         $blocker = $this->compliance->blocker($user);
         if ($blocker !== null) {
             return new Response(403, ['error' => $blocker]);

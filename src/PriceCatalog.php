@@ -11,15 +11,16 @@ final class PriceCatalog
     }
 
     /** @return array{amount:int,currency:string,interval:string}|null */
-    public function pro(int $now): ?array
+    public function pro(int $now, string $currency = Signup::BRL): ?array
     {
-        $key = 'price-' . $this->plans->activePriceId();
+        $priceId = $this->plans->activePriceId($currency);
+        $key = 'price-' . $priceId;
         $cached = $this->cache->get($key, $now);
         if (is_array($cached)) {
             return $cached;
         }
         try {
-            $price = $this->stripe->get('/prices/' . rawurlencode($this->plans->activePriceId()));
+            $price = $this->stripe->get('/prices/' . rawurlencode($priceId));
         } catch (\Throwable) {
             return null;
         }

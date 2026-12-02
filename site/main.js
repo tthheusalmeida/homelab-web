@@ -99,8 +99,9 @@
     fetch("/api/plans", { headers: { Accept: "application/json" } })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (p) {
-        if (p && p.pro && p.pro.amount > 0) {
-          priceEl.textContent = (p.pro.amount / 100).toLocaleString("pt-BR", { style: "currency", currency: String(p.pro.currency).toUpperCase() });
+        var shown = p && ((window.i18n && window.i18n.region() === "other" && p.proUsd) || p.pro); // fora do Brasil: preço em dólar (se existir)
+        if (shown && shown.amount > 0) {
+          priceEl.textContent = (shown.amount / 100).toLocaleString((window.i18n || {}).locale || "pt-BR", { style: "currency", currency: String(shown.currency).toUpperCase() });
         }
       })
       .catch(function () {});

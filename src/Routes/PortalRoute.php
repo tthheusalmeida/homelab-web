@@ -6,6 +6,7 @@ namespace Homelab\Routes;
 use Homelab\Request;
 use Homelab\Response;
 use Homelab\Route;
+use Homelab\SiteLocale;
 use Homelab\Stripe;
 use Homelab\UserRepository;
 
@@ -28,7 +29,7 @@ final class PortalRoute implements Route
         if (!is_string($customer)) {
             return new Response(404, ['error' => 'no_subscription']);
         }
-        $session = $this->stripe->post('/billing_portal/sessions', ['customer' => $customer, 'return_url' => $this->siteUrl . '/assinaturas/']);
+        $session = $this->stripe->post('/billing_portal/sessions', ['customer' => $customer, 'return_url' => $this->siteUrl . SiteLocale::fromRequest($request)->subscriptionPath()]);
         $url = $session['url'] ?? null;
         if (!is_string($url) || !str_starts_with($url, 'https://billing.stripe.com/')) {
             throw new \RuntimeException('unexpected portal url');

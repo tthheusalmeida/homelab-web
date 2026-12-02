@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Subscription — CognIA</title>
+  <link rel="icon" href="/assets/icon.png" />
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/css/fonts.css" />
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/assets/css/account.css" />
+  <link rel="stylesheet" href="/assets/css/legal.css" />
+  <link rel="stylesheet" href="/assets/css/consent.css" />
+  <link rel="stylesheet" href="/assets/css/transicao.css" />
+</head>
+<body class="has-header has-footer">
+  <div class="hx-loader" aria-hidden="true"><svg class="hx-comb" viewBox="0 0 48 48" aria-hidden="true"><path class="hex-cell" d="M24.00 8.90L29.72 12.20L29.72 18.80L24.00 22.10L18.28 18.80L18.28 12.20Z"/><path class="hex-cell" d="M31.40 21.80L37.12 25.10L37.12 31.70L31.40 35.00L25.68 31.70L25.68 25.10Z"/><path class="hex-cell" d="M16.60 21.80L22.32 25.10L22.32 31.70L16.60 35.00L10.88 31.70L10.88 25.10Z"/></svg></div>
+  <header class="acc-header">
+    <a class="acc-brand" href="/en/"><img src="/assets/icon.png" alt="" width="28" height="28" /> CognIA</a>
+    <div class="acc-userbar" id="userbar" hidden>
+      <div class="acc-who" id="who" tabindex="0" role="group">
+        <span id="user"></span>
+        <div class="avatar-hex" id="avatar" hidden><img id="avatar-img" alt="" width="32" height="37" referrerpolicy="no-referrer" hidden /><b id="avatar-initial" aria-hidden="true"></b></div>
+      </div>
+      <button class="acc-link" id="logout" type="button">Sign out</button>
+    </div>
+  </header>
+  <main class="acc wide">
+
+    <section class="acc-status hx" id="status" data-state="loading" aria-live="polite">
+      <span class="acc-dot" aria-hidden="true"></span>
+      <div class="acc-status-text">
+        <span class="acc-note">Your plan</span>
+        <strong id="plan-name">Loading…</strong>
+        <span id="plan-detail"></span>
+      </div>
+      <span class="acc-pill" id="plan-pill">—</span>
+    </section>
+
+    <div class="plans">
+      <article class="plan" id="trial-card">
+  <div class="plan-bar"><span class="led" aria-hidden="true"></span><span class="plan-path">~/plans/trial</span><span class="badge" id="trial-badge" hidden>YOUR PLAN</span></div>
+  
+  <div class="plan-body">
+        <h3>Trial</h3>
+        <p class="price">7 days <small>free</small></p>
+        <p class="plan-note">Counts from your first sign-in. Needs internet every day.</p>
+        <ul>
+          <li>1 summary per day</li>
+          <li>1 infographic per day</li>
+          <li>1 mind map per day</li>
+          <li>1 video transcript per day</li>
+          <li>1 video summary per day</li>
+          <li class="off">Book library</li>
+          <li class="off">AI chat and the other AI features</li>
+        </ul>
+        <div class="plan-foot">
+          <a class="btn hx" href="https://github.com/tthheusalmeida/homelab/releases/latest">Download the app</a>
+        </div>
+      </div>
+</article>
+
+      <article class="plan featured" id="pro-card">
+  <div class="plan-bar"><span class="led" aria-hidden="true"></span><span class="plan-path">~/plans/pro</span><span class="badge" id="pro-badge">PRO</span></div>
+  <img class="plan-sticker t-dark" src="/assets/stickers/coroa-dark.svg" alt="" /><img class="plan-sticker t-light" src="/assets/stickers/coroa-light.svg" alt="" />
+  <div class="plan-body">
+        <h3>Pro</h3>
+        <p class="price"><span id="price">R$ 29.90</span> <small>/ month</small></p>
+        <p class="plan-note" id="pro-note">Study as much as you like; the app confirms your subscription online every 30 days.</p>
+        <ul>
+          <li>Everything in the Trial, within the plan’s limits</li>
+          <li>Book library</li>
+          <li>AI chat</li>
+          <li>All AI and task features</li>
+          <li>Updates included</li>
+        </ul>
+        <div class="plan-foot">
+          <button class="btn hx btn-primary" id="subscribe" type="button" hidden>Subscribe to Pro</button>
+          <button class="btn hx" id="manage" type="button" hidden>Manage subscription</button>
+          <a class="btn hx btn-primary" id="signin" href="/en/login/?next=assinaturas" hidden>Sign in to subscribe</a>
+          <p class="checkout-terms" id="checkout-terms">
+            <strong>Monthly subscription of <span id="price-terms">R$ 29.90</span>, with automatic renewal</strong> every month, on the same card, until you cancel.
+            Cancel whenever you like under “Manage subscription”, the same place you bought it. You can <strong>withdraw within 7 days</strong>, with no reason needed, for a <strong>full refund</strong>.
+            By subscribing, you agree to the <a href="/en/terms/" target="_blank" rel="noopener">Terms</a> and to the <a href="/en/withdrawal/" target="_blank" rel="noopener">right of withdrawal</a>.
+          </p>
+          <div class="withdraw" id="withdraw" hidden>
+            <p id="withdraw-text"></p>
+            <button class="btn hx" id="withdraw-btn" type="button">Withdraw from the purchase and request a refund</button>
+          </div>
+        </div>
+      </div>
+</article>
+    </div>
+
+    <p class="acc-note">Secure payment by Stripe, cancel whenever you like. Your card details never pass through CognIA.</p>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <div class="foot-grid">
+        <div class="foot-about">
+          <span class="brand"><img src="/assets/icon.png" alt="" width="28" height="28" /> CognIA</span>
+          <p>Turn videos, lectures and PDFs into organized knowledge, on your own computer.</p>
+          <div class="social">
+            <a href="https://github.com/tthheusalmeida/homelab" aria-label="Project on GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.500 2.800 5.400 3.100 5.400 3.100a4.200 4.200 0 0 0-.1 3.200A4.600 4.600 0 0 0 4 9.500c0 4.600 2.700 5.700 5.500 6-.6.600-.6 1.200-.5 2V21"/></svg></a>
+            <a href="#" data-empresa-href="email" aria-label="Send an e-mail"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h4>Product</h4>
+          <ul>
+            <li><a href="/en/#recursos">Features</a></li>
+            <li><a href="/en/#para-quem">Who it’s for</a></li>
+            <li><a href="/en/#como-usar">How it works</a></li>
+            <li><a href="/en/#ia">AI and privacy</a></li>
+            <li><a href="/en/#planos">Plans</a></li>
+            <li><a href="/en/#faq">Questions</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Download</h4>
+          <ul>
+            <li><a href="/en/login/">Sign in with Google</a></li>
+            <li><a href="https://github.com/tthheusalmeida/homelab/releases/latest">Windows (.exe)</a></li>
+            <li><a href="https://github.com/tthheusalmeida/homelab/releases/latest">Linux (AppImage)</a></li>
+            <li><a href="https://github.com/tthheusalmeida/homelab">Source code</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <address class="company" aria-label="Seller identification">
+            <strong data-empresa="razaoSocial"></strong>
+            <span>CNPJ (Brazilian company ID): <span data-empresa="cnpj"></span></span>
+            <span data-empresa="endereco"></span>
+            <a data-empresa="email" data-empresa-mailto></a>
+          </address>
+          <ul>
+            <li><a href="/en/contact/">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 CognIA · All rights reserved · Made for people who study.</span>
+        <nav class="foot-legal" aria-label="Legal documents">
+          <a href="/en/terms/">Terms of use</a>
+          <a href="/en/privacy/">Privacy and cookies</a>
+          <a href="/en/withdrawal/">Right of withdrawal</a>
+          <a href="/assinaturas/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a>
+          <button class="linklike" type="button" data-consent-open>Cookie preferences</button>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <div class="snack-host" id="snack"></div>
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/empresa.js" defer></script>
+  <script src="/assets/js/transicao.js" defer></script>
+  <script src="/assets/js/trackers-config.js"></script>
+  <script src="/assets/js/consent.js" defer></script>
+  <script type="module" src="/assets/js/assinaturas.js"></script>
+</body>
+</html>

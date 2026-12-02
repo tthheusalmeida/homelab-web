@@ -12,7 +12,8 @@ return [
     'stripe' => [
         'secretKey' => 'rk_test_...',          // chave RESTRITA, não a sk_
         'webhookSecret' => 'whsec_...',
-        'proPriceActive' => 'price_...',       // usado em novos checkouts
+        'proPriceActive' => 'price_...',       // usado em novos checkouts (quem se cadastrou no Brasil paga em real)
+        'proPriceActiveUsd' => 'price_...',    // opcional: preço em dólar de quem se cadastrou fora do Brasil (sem ele, todos pagam em real)
         'proPricesAccepted' => ['price_...'],  // todos que valem como Pro (inclui os antigos)
         'requireTermsConsent' => false,        // true só com a URL dos Termos cadastrada no painel do Stripe
     ],

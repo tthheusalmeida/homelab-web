@@ -2,15 +2,17 @@
 import { api, configured, logout, onUser, setText, show } from "./account.js";
 import { snack } from "./snackbar.js";
 
+const { t, path, locale } = window.i18n;
+
 /* A página sempre abre no topo: sem isso o navegador devolve a rolagem de antes (ao recarregar), e parece que a página já começou "descida". */
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 window.scrollTo(0, 0);
 
 const status = new URLSearchParams(location.search).get("status");
-const fmtDate = (s) => new Date(s * 1000).toLocaleDateString("pt-BR");
-const fmtMoney = (cents, cur) => (cents / 100).toLocaleString("pt-BR", { style: "currency", currency: String(cur).toUpperCase() });
+const fmtDate = (s) => new Date(s * 1000).toLocaleDateString(locale);
+const fmtMoney = (cents, cur) => (cents / 100).toLocaleString(locale, { style: "currency", currency: String(cur).toUpperCase() });
 const DAY = 86400;
-const PRO_NOTE = "Estude à vontade; o app confirma a assinatura online a cada 30 dias.";
+const PRO_NOTE = t("Estude à vontade; o app confirma a assinatura online a cada 30 dias.");
 
 /** Avisos e erros aparecem como snackbar (kind = "success", "info" ou "error"). */
 function note(id, message, options) { snack(id, message, options); }
@@ -39,8 +41,8 @@ function paint({ state, name, detail, pill, trialBadge, proBadge, proNote, cta, 
 
 function renderSignedOut() {
   paint({
-    state: "expired", name: "Você não está logado", detail: "Entre com sua conta Google para ver seu plano e assinar o Pro.",
-    pill: "VISITANTE", proBadge: "PRO", cta: "signin", current: "",
+    state: "expired", name: t("Você não está logado"), detail: t("Entre com sua conta Google para ver seu plano e assinar o Pro."),
+    pill: t("VISITANTE"), proBadge: "PRO", cta: "signin", current: "",
   });
 }
 
@@ -48,7 +50,7 @@ function renderSignedOut() {
 function paintWithdrawal(me) {
   const until = me.plan === "pro" ? me.withdrawalUntil : null;
   show("withdraw", Boolean(until));
-  if (until) setText("withdraw-text", "Você pode desistir da compra até " + fmtDate(until) + ", sem justificar, com reembolso integral.");
+  if (until) setText("withdraw-text", t("Você pode desistir da compra até {date}, sem justificar, com reembolso integral.", { date: fmtDate(until) }));
   resetWithdrawButton();
 }
 
@@ -58,23 +60,23 @@ function render(me) {
   if (me.plan === "pro") {
     const cancel = me.cancelsAtPeriodEnd;
     paint({
-      state: cancel ? "cancel" : "pro", name: "HomeLab Pro",
-      detail: cancel ? "Cancelada: seus recursos valem até " + fmtDate(me.proValidUntil) : "Assinatura ativa. Renova em " + fmtDate(me.proValidUntil),
-      pill: cancel ? "CANCELADA" : "ATIVO", proBadge: cancel ? "CANCELADA" : "ATIVO",
-      proNote: cancel ? "Você pode reativar a qualquer momento antes de " + fmtDate(me.proValidUntil) + "." : "Obrigado por apoiar o HomeLab! Renova em " + fmtDate(me.proValidUntil) + ".",
+      state: cancel ? "cancel" : "pro", name: "CognIA Pro",
+      detail: cancel ? t("Cancelada: seus recursos valem até {date}", { date: fmtDate(me.proValidUntil) }) : t("Assinatura ativa. Renova em {date}", { date: fmtDate(me.proValidUntil) }),
+      pill: cancel ? t("CANCELADA") : t("ATIVO"), proBadge: cancel ? t("CANCELADA") : t("ATIVO"),
+      proNote: cancel ? t("Você pode reativar a qualquer momento antes de {date}.", { date: fmtDate(me.proValidUntil) }) : t("Obrigado por apoiar o CognIA! Renova em {date}.", { date: fmtDate(me.proValidUntil) }),
       cta: "manage", current: "pro",
     });
   } else if (me.plan === "trial") {
     const days = Math.max(1, Math.ceil((me.trialEndsAt - now) / DAY));
     paint({
-      state: "trial", name: "Teste grátis", detail: days === 1 ? "Termina hoje ou amanhã" : "Faltam " + days + " dias",
-      pill: "TESTE", trialBadge: "SEU PLANO", proBadge: "PRO", cta: "subscribe", current: "trial",
+      state: "trial", name: t("Teste grátis"), detail: days === 1 ? t("Termina hoje ou amanhã") : t("Faltam {n} dias", { n: days }),
+      pill: t("TESTE"), trialBadge: t("SEU PLANO"), proBadge: "PRO", cta: "subscribe", current: "trial",
     });
   } else {
     paint({
-      state: "expired", name: "Teste encerrado",
-      detail: "Você continua vendo os resumos e transcrições que já fez. Assine para voltar a gerar.",
-      pill: "ENCERRADO", trialBadge: "ENCERRADO", proBadge: "PRO", cta: "subscribe", current: "",
+      state: "expired", name: t("Teste encerrado"),
+      detail: t("Você continua vendo os resumos e transcrições que já fez. Assine para voltar a gerar."),
+      pill: t("ENCERRADO"), trialBadge: t("ENCERRADO"), proBadge: "PRO", cta: "subscribe", current: "",
     });
   }
 }
@@ -86,44 +88,48 @@ async function load() {
 }
 
 async function waitForPro() {
-  note("info", "Pagamento recebido! Confirmando sua assinatura…", { duration: 30000 });
+  note("info", t("Pagamento recebido! Confirmando sua assinatura…"), { duration: 30000 });
+  let me = null;
   for (let i = 0; i < 15; i++) {
-    const me = await load();
-    if (me.plan === "pro") return note("success", "Tudo certo! Seu plano Pro está ativo. Reabra o app para liberar os recursos.");
+    me = await load();
+    if (me.plan === "pro") { note("success", t("Tudo certo! Seu plano Pro está ativo. Reabra o app para liberar os recursos.")); return me; }
     await new Promise((r) => setTimeout(r, 2000));
   }
-  note("info", "Ainda estamos confirmando. Atualize esta página em alguns instantes.");
+  note("info", t("Ainda estamos confirmando. Atualize esta página em alguns instantes."));
+  return me;
 }
 
 async function start() {
   try {
-    api("/plans").then((p) => { if (p.pro) { const price = fmtMoney(p.pro.amount, p.pro.currency); setText("price", price); setText("price-terms", price); } }).catch(() => {});
-    if (status === "ok") await waitForPro(); else await load();
-    if (status === "cancel") note("info", "Pagamento cancelado. Você pode assinar quando quiser.");
+    const plans = api("/plans");
+    const me = status === "ok" ? await waitForPro() : await load();
+    // o preço mostrado é o da moeda gravada no cadastro (real ou dólar), a mesma que o checkout vai cobrar
+    plans.then((p) => { const shown = (me && me.billingCurrency === "usd" && p.proUsd) || p.pro; if (shown) { const price = fmtMoney(shown.amount, shown.currency); setText("price", price); setText("price-terms", price); } }).catch(() => {});
+    if (status === "cancel") note("info", t("Pagamento cancelado. Você pode assinar quando quiser."));
   } catch (e) {
     document.getElementById("status").dataset.state = "expired";
-    setText("plan-name", "Não foi possível carregar");
-    setText("plan-pill", "ERRO");
-    note("error", "Não foi possível carregar sua assinatura agora. Tente de novo em instantes.");
+    setText("plan-name", t("Não foi possível carregar"));
+    setText("plan-pill", t("ERRO"));
+    note("error", t("Não foi possível carregar sua assinatura agora. Tente de novo em instantes."));
   }
 }
 
-async function go(path, button, errorText) {
+async function go(route, button, errorText) {
   button.disabled = true;
   button.classList.add("loading");
   try {
-    const { url } = await api(path, { method: "POST", body: {} });
+    const { url } = await api(route, { method: "POST", body: { lang: window.i18n.lang } });
     location.assign(url);
   } catch (e) {
     button.disabled = false;
     button.classList.remove("loading");
-    if (e.code === "terms_required") return location.assign("/entrar/?next=assinaturas"); // aceitar os termos vigentes antes de pagar
-    if (e.code === "age_required") return note("error", "Falta verificar a sua idade para assinar. Em breve essa etapa estará disponível.");
-    note("error", e.code === "already_pro" ? "Você já tem o plano Pro." : errorText);
+    if (e.code === "terms_required") return location.assign(path("login") + "?next=assinaturas"); // aceitar os termos vigentes antes de pagar
+    if (e.code === "age_required") return note("error", t("Falta verificar a sua idade para assinar. Em breve essa etapa estará disponível."));
+    note("error", e.code === "already_pro" ? t("Você já tem o plano Pro.") : errorText);
   }
 }
 
-const WITHDRAW_LABEL = "Desistir da compra e pedir reembolso";
+const WITHDRAW_LABEL = t("Desistir da compra e pedir reembolso");
 let withdrawTimer = 0;
 function resetWithdrawButton() {
   clearTimeout(withdrawTimer);
@@ -138,7 +144,7 @@ function resetWithdrawButton() {
 async function withdraw(btn) {
   if (btn.dataset.confirm !== "1") {
     btn.dataset.confirm = "1";
-    btn.textContent = "Confirmar: cancelar e reembolsar";
+    btn.textContent = t("Confirmar: cancelar e reembolsar");
     withdrawTimer = setTimeout(resetWithdrawButton, 8000);
     return;
   }
@@ -147,15 +153,15 @@ async function withdraw(btn) {
   btn.classList.add("loading");
   try {
     await api("/refund", { method: "POST", body: {} });
-    note("success", "Pronto! Sua assinatura foi cancelada e o reembolso integral foi solicitado. O prazo para aparecer na fatura depende da operadora do cartão.", { duration: 12000 });
+    note("success", t("Pronto! Sua assinatura foi cancelada e o reembolso integral foi solicitado. O prazo para aparecer na fatura depende da operadora do cartão."), { duration: 12000 });
     await load();
   } catch (e) {
     resetWithdrawButton();
     const messages = {
-      withdrawal_period_over: "O prazo de 7 dias já passou. Você ainda pode cancelar em “Gerenciar assinatura”.",
-      already_withdrawn: "Esta compra já foi cancelada e reembolsada.",
+      withdrawal_period_over: t("O prazo de 7 dias já passou. Você ainda pode cancelar em “Gerenciar assinatura”."),
+      already_withdrawn: t("Esta compra já foi cancelada e reembolsada."),
     };
-    note("error", messages[e.code] || "Não foi possível pedir o reembolso agora. Tente de novo ou escreva para o nosso e-mail de contato.");
+    note("error", messages[e.code] || t("Não foi possível pedir o reembolso agora. Tente de novo ou escreva para o nosso e-mail de contato."));
     load().catch(() => {});
   }
 }
@@ -168,7 +174,7 @@ function renderAvatar(user) {
   const letter = ((user.displayName || user.email || "?").trim()[0] || "?").toUpperCase();
   const who = document.getElementById("who");
   who.title = user.email || "";
-  who.setAttribute("aria-label", "Conta: " + (user.email || ""));
+  who.setAttribute("aria-label", t("Conta: {email}", { email: user.email || "" }));
   initial.textContent = letter;
   initial.hidden = false;
   img.hidden = true;
@@ -187,8 +193,8 @@ if (!configured) { renderSignedOut(); } else {
     renderAvatar(user);
     start();
   });
-  document.getElementById("subscribe").addEventListener("click", (e) => go("/checkout", e.currentTarget, "Não foi possível abrir o pagamento. Tente de novo."));
-  document.getElementById("manage").addEventListener("click", (e) => go("/portal", e.currentTarget, "Não foi possível abrir o portal. Tente de novo."));
+  document.getElementById("subscribe").addEventListener("click", (e) => go("/checkout", e.currentTarget, t("Não foi possível abrir o pagamento. Tente de novo.")));
+  document.getElementById("manage").addEventListener("click", (e) => go("/portal", e.currentTarget, t("Não foi possível abrir o portal. Tente de novo.")));
   document.getElementById("withdraw-btn").addEventListener("click", (e) => withdraw(e.currentTarget));
-  document.getElementById("logout").addEventListener("click", async () => { await logout(); location.assign("/"); });
+  document.getElementById("logout").addEventListener("click", async () => { await logout(); location.assign(path("home")); });
 }

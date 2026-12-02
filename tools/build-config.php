@@ -42,6 +42,8 @@ $config = [
         'secretKey' => need('STRIPE_SECRET_KEY'),
         'webhookSecret' => need('STRIPE_WEBHOOK_SECRET'),
         'proPriceActive' => need('STRIPE_PRO_PRICE_ACTIVE'),
+        // preço em dólar de quem se cadastrou fora do Brasil; vazio = todos pagam o preço em real
+        'proPriceActiveUsd' => trim((string) getenv('STRIPE_PRO_PRICE_ACTIVE_USD')),
         'proPricesAccepted' => array_values(array_filter(array_map('trim', explode(',', getenv('STRIPE_PRO_PRICES_ACCEPTED') ?: '')))),
         // true só depois de cadastrar a URL dos Termos no painel do Stripe (senão o checkout falha)
         'requireTermsConsent' => getenv('STRIPE_REQUIRE_TERMS_CONSENT') === 'true',

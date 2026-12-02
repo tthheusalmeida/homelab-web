@@ -9,14 +9,14 @@ use Homelab\Plans;
 use Homelab\Request;
 use Homelab\Response;
 use Homelab\Route;
+use Homelab\SiteLocale;
+use Homelab\Signup;
 use Homelab\Stripe;
 use Homelab\UserRepository;
 
 /** Cria a sessão de pagamento. Preço e usuário vêm do servidor, nunca do corpo da requisição. */
 final class CheckoutRoute implements Route
 {
-    private const SUBMIT_NOTICE = 'A assinatura renova automaticamente todo mês até você cancelar, pelo portal em /assinaturas. Você pode desistir em até 7 dias após a compra, sem justificar, com reembolso integral.';
-
     public function __construct(
         private UserRepository $users,
         private Entitlement $entitlement,
@@ -35,7 +35,7 @@ final class CheckoutRoute implements Route
 
     public function handle(Request $request, ?array $identity, int $now): Response
     {
-        $user = $this->users->ensure($identity, $now);
+        $user = $this->users->ensure($identity, $now, Signup::fromRequest($request));
         $blocker = $this->compliance->blocker($user);
         if ($blocker !== null) {
             return new Response(403, ['error' => $blocker]);
@@ -44,17 +44,18 @@ final class CheckoutRoute implements Route
             return new Response(409, ['error' => 'already_pro']);
         }
         $key = $identity['uid'];
+        $locale = SiteLocale::fromRequest($request);
         $params = [
             'mode' => 'subscription',
-            'line_items' => [['price' => $this->plans->activePriceId(), 'quantity' => 1]],
+            'line_items' => [['price' => $this->plans->activePriceId(Signup::currencyOf($user)), 'quantity' => 1]],
             'client_reference_id' => $key,
-            'subscription_data' => ['metadata' => ['userKey' => $key]],
+            'subscription_data' => ['metadata' => ['userKey' => $key] + $this->originMetadata($user)],
             'allow_promotion_codes' => 'true',
-            'locale' => 'pt-BR',
+            'locale' => $locale->stripeLocale(),
             // Termos de renovação automática e de arrependimento ao lado do botão de pagar do Stripe.
-            'custom_text' => ['submit' => ['message' => self::SUBMIT_NOTICE]],
-            'success_url' => $this->siteUrl . '/assinaturas/?status=ok',
-            'cancel_url' => $this->siteUrl . '/assinaturas/?status=cancel',
+            'custom_text' => ['submit' => ['message' => $locale->renewalNotice()]],
+            'success_url' => $this->siteUrl . $locale->subscriptionPath() . '?status=ok',
+            'cancel_url' => $this->siteUrl . $locale->subscriptionPath() . '?status=cancel',
         ];
         if (is_string($user['stripeCustomerId'] ?? null)) {
             $params['customer'] = $user['stripeCustomerId'];
@@ -70,5 +71,17 @@ final class CheckoutRoute implements Route
             throw new \RuntimeException('unexpected checkout url');
         }
         return new Response(200, ['url' => $url]);
+    }
+
+    /** Origem e moeda do cadastro vão junto para o Stripe, para a cobrança e os relatórios. @return array<string,string> */
+    private function originMetadata(array $user): array
+    {
+        $meta = ['billingCurrency' => Signup::currencyOf($user)];
+        foreach (['signupOrigin', 'signupRegion'] as $field) {
+            if (is_string($user[$field] ?? null)) {
+                $meta[$field] = $user[$field];
+            }
+        }
+        return $meta;
     }
 }

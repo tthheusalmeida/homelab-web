@@ -10,6 +10,7 @@ use Homelab\Request;
 use Homelab\Response;
 use Homelab\Route;
 use Homelab\Signer;
+use Homelab\Signup;
 use Homelab\UsageQuota;
 use Homelab\UserRepository;
 use Homelab\WithdrawalPolicy;
@@ -35,7 +36,7 @@ final class MeRoute implements Route
 
     public function handle(Request $request, ?array $identity, int $now): Response
     {
-        $user = $this->users->ensure($identity, $now);
+        $user = $this->users->ensure($identity, $now, Signup::fromRequest($request));
         $key = $identity['uid'];
         $ent = $this->entitlement->compute($user, $now);
         $used = $this->quota->usageToday($key, $now);
@@ -55,6 +56,7 @@ final class MeRoute implements Route
             'quotas' => $quotas,
             'terms' => ['currentVersion' => $legal['termsVersion'], 'accepted' => $legal['termsAccepted'], 'acceptedAt' => $legal['termsAcceptedAt']],
             'age' => ['required' => $legal['ageRequired'], 'verified' => $legal['ageVerified']],
+            'billingCurrency' => Signup::currencyOf($user),
             'withdrawalUntil' => $this->withdrawal->eligibleUntil($user, $now),
             'serverTime' => $now,
         ];

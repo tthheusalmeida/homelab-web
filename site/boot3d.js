@@ -13,7 +13,7 @@
   function start() {
     if (started) return;
     started = true;
-    add("assets/vendor/three.min.js", function () { add("scene.js"); });
+    add("/assets/vendor/three.min.js", function () { add("/scene.js"); });
   }
   function schedule() {
     if ("requestIdleCallback" in window) window.requestIdleCallback(start, { timeout: 1200 });

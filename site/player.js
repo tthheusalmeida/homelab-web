@@ -4,6 +4,7 @@
    Arquivos: assets/app/video/<nome>-<tema>[-hd].webm|mp4 e <nome>-<tema>.jpg (poster). */
 (function () {
   "use strict";
+  var t = window.i18n.t;
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var conn = navigator.connection || {};
   var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -12,14 +13,14 @@
   var webm = !(probe.canPlayType && probe.canPlayType('video/mp4; codecs="avc1.42E01E"')) && !!(probe.canPlayType && probe.canPlayType('video/webm; codecs="vp9"'));
 
   var LIST = [
-    { id: "mapa-mental", title: "Mapa mental", desc: "A IA monta o mapa do resumo em colmeia. Edite, guarde e baixe em PNG.", where: "Página › Mapa mental" },
-    { id: "paleta", title: "Busca rápida", desc: "Ctrl K abre a busca em qualquer tela. Navegue só com o teclado.", where: "Ctrl K" },
-    { id: "livros", title: "Livros", desc: "Agrupe páginas com sumário, busca e progresso de leitura.", where: "Biblioteca › Livros" },
-    { id: "buscar", title: "Buscar no texto", desc: "Ctrl F acha a frase inteira e destaca cada ocorrência.", where: "Páginas › Ctrl F" },
-    { id: "transcricao", title: "Transcrição com tempo", desc: "Marcas de tempo e linha do tempo que abrem o vídeo no ponto certo.", where: "Página › Transcrição" },
-    { id: "visual", title: "Seu visual", desc: "Tema claro ou escuro e a cor de destaque que você escolher.", where: "Configurações › Aparência" },
-    { id: "consumo", title: "Consumo da IA", desc: "Acompanhe requisições e custo, sem surpresa na fatura.", where: "IA › Consumo" },
-    { id: "backup", title: "Backup em um clique", desc: "Um único .zip com o que você escolher levar.", where: "Configurações › Backup" }
+    { id: "mapa-mental", title: t("Mapa mental"), desc: t("A IA monta o mapa do resumo em colmeia. Edite, guarde e baixe em PNG."), where: t("Página › Mapa mental") },
+    { id: "paleta", title: t("Busca rápida"), desc: t("Ctrl K abre a busca em qualquer tela. Navegue só com o teclado."), where: "Ctrl K" },
+    { id: "livros", title: t("Livros"), desc: t("Agrupe páginas com sumário, busca e progresso de leitura."), where: t("Biblioteca › Livros") },
+    { id: "buscar", title: t("Buscar no texto"), desc: t("Ctrl F acha a frase inteira e destaca cada ocorrência."), where: t("Páginas › Ctrl F") },
+    { id: "transcricao", title: t("Transcrição com tempo"), desc: t("Marcas de tempo e linha do tempo que abrem o vídeo no ponto certo."), where: t("Página › Transcrição") },
+    { id: "visual", title: t("Seu visual"), desc: t("Tema claro ou escuro e a cor de destaque que você escolher."), where: t("Configurações › Aparência") },
+    { id: "consumo", title: t("Consumo da IA"), desc: t("Acompanhe requisições e custo, sem surpresa na fatura."), where: t("IA › Consumo") },
+    { id: "backup", title: t("Backup em um clique"), desc: t("Um único .zip com o que você escolher levar."), where: t("Configurações › Backup") }
   ];
   /* Fila do hero: os clipes tocam um depois do outro, com uma barra de progresso só */
   var QUEUE = ["mapa-mental", "paleta", "livros", "buscar", "transcricao", "visual", "consumo", "backup"];
@@ -27,7 +28,7 @@
   var STEP_STILL = ["biblioteca", "nova-tarefa", "mapa-mental", "infografico", "leitura", "paleta"];
   function byId(id) { for (var i = 0; i < LIST.length; i++) if (LIST[i].id === id) return LIST[i]; return null; }
   function theme() { return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark"; }
-  function clipUrl(id, hd) { return "assets/app/video/" + id + "-" + theme() + (hd ? "-hd" : "") + (webm ? ".webm" : ".mp4"); }
+  function clipUrl(id, hd) { return "/assets/app/video/" + id + "-" + theme() + (hd ? "-hd" : "") + (webm ? ".webm" : ".mp4"); }
 
   var ICON = {
     expand: '<svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>',
@@ -45,7 +46,7 @@
     var b = document.createElement("button");
     b.type = "button";
     b.className = "max-btn";
-    b.setAttribute("aria-label", label || "Ampliar");
+    b.setAttribute("aria-label", label || t("Ampliar"));
     b.innerHTML = ICON.expand;
     b.addEventListener("click", function (e) { e.stopPropagation(); open(b); });
     container.appendChild(b);
@@ -59,18 +60,18 @@
     if (dlg) return;
     dlg = document.createElement("dialog");
     dlg.className = "vmodal";
-    dlg.setAttribute("aria-label", "Vídeo ampliado");
+    dlg.setAttribute("aria-label", t("Vídeo ampliado"));
     dlg.innerHTML =
       '<div class="vm-shell">' +
-      '<header class="vm-head"><div class="vm-titles"><h3 class="vm-title"></h3><p class="vm-desc"></p></div><span class="where vm-where"></span><button class="vm-btn vm-close" type="button" aria-label="Fechar">' + ICON.close + "</button></header>" +
-      '<div class="vm-stage"><div class="vm-media"></div><button class="vm-center" type="button" aria-label="Reproduzir ou pausar"></button></div>' +
+      '<header class="vm-head"><div class="vm-titles"><h3 class="vm-title"></h3><p class="vm-desc"></p></div><span class="where vm-where"></span><button class="vm-btn vm-close" type="button" aria-label="' + t("Fechar") + '">' + ICON.close + "</button></header>" +
+      '<div class="vm-stage"><div class="vm-media"></div><button class="vm-center" type="button" aria-label="' + t("Reproduzir ou pausar") + '"></button></div>' +
       '<div class="vm-ctrl">' +
-      '<button class="vm-btn vm-play" type="button" aria-label="Reproduzir ou pausar">' + ICON.play + "</button>" +
+      '<button class="vm-btn vm-play" type="button" aria-label="' + t("Reproduzir ou pausar") + '">' + ICON.play + "</button>" +
       '<span class="vm-time">0:00 / 0:00</span>' +
-      '<div class="vbar" role="slider" tabindex="0" aria-label="Posição do vídeo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i class="vb-track"></i><i class="vb-buf"></i><i class="vb-played"></i><b class="vb-thumb"></b></div>' +
-      '<button class="vm-btn vm-speed" type="button" aria-label="Velocidade">1×</button>' +
-      '<button class="vm-btn vm-loop" type="button" aria-pressed="true" aria-label="Repetir">' + ICON.loop + "</button>" +
-      '<button class="vm-btn vm-full" type="button" aria-label="Tela cheia">' + ICON.full + "</button>" +
+      '<div class="vbar" role="slider" tabindex="0" aria-label="' + t("Posição do vídeo") + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i class="vb-track"></i><i class="vb-buf"></i><i class="vb-played"></i><b class="vb-thumb"></b></div>' +
+      '<button class="vm-btn vm-speed" type="button" aria-label="' + t("Velocidade") + '">1×</button>' +
+      '<button class="vm-btn vm-loop" type="button" aria-pressed="true" aria-label="' + t("Repetir") + '">' + ICON.loop + "</button>" +
+      '<button class="vm-btn vm-full" type="button" aria-label="' + t("Tela cheia") + '">' + ICON.full + "</button>" +
       "</div>" +
             "</div>";
     document.body.appendChild(dlg);
@@ -86,7 +87,7 @@
     el.center.addEventListener("click", toggle);
     el.speed.addEventListener("click", function () {
       speedIdx = (speedIdx + 1) % speeds.length;
-      el.speed.textContent = String(speeds[speedIdx]).replace(".", ",") + "×";
+      el.speed.textContent = String(speeds[speedIdx]).replace(".", window.i18n.lang === "en" ? "." : ",") + "×";
       if (vid) vid.playbackRate = speeds[speedIdx];
     });
     el.loop.addEventListener("click", function () {
@@ -209,12 +210,12 @@
     var v = document.createElement("video");
     v.className = "vm-video"; v.muted = true; v.playsInline = true; v.preload = "auto";
     v.setAttribute("playsinline", "");
-    v.poster = "assets/app/video/" + id + "-" + theme() + ".jpg";
+    v.poster = "/assets/app/video/" + id + "-" + theme() + ".jpg";
     v._start = 0;
     var triedLight = false;
     v.addEventListener("error", function () {
       if (!triedLight) { triedLight = true; v.src = clipUrl(id, false); return; }
-      if (v === vid) showStill("assets/app/" + id + "-" + theme() + ".png", "Este vídeo ainda não está disponível.");
+      if (v === vid) showStill("/assets/app/" + id + "-" + theme() + ".png", t("Este vídeo ainda não está disponível."));
     });
     ["timeupdate", "progress", "durationchange", "seeked"].forEach(function (n) { v.addEventListener(n, function () { if (v === vid) paint(); }); });
     v.addEventListener("loadedmetadata", function () {
@@ -288,7 +289,7 @@
   function showStillFor(name, title, desc) {
     clearMedia();
     setMeta(title, desc, "");
-    showStill("assets/app/" + name + "-" + theme() + ".png", "");
+    showStill("/assets/app/" + name + "-" + theme() + ".png", "");
   }
 
   function openModal(trigger) {
@@ -313,7 +314,7 @@
   // hero e outros blocos com data-clip (o cartão tem a própria ligação abaixo)
   Array.prototype.forEach.call(document.querySelectorAll("[data-clip]:not(.clip-card)"), function (host) {
     var id = host.getAttribute("data-clip");
-    addMax(host, function (b) { openClip(id, b); }, "Ampliar o vídeo: " + (byId(id) ? byId(id).title : id));
+    addMax(host, function (b) { openClip(id, b); }, t("Ampliar o vídeo: {title}", { title: byId(id) ? byId(id).title : id }));
   });
 
   // cartões de "E tem mais": prévia no hover, modal no clique
@@ -323,7 +324,7 @@
     var media = card.querySelector(".clip-media");
     var thumb = card.querySelector(".clip-thumb");
     var video = card.querySelector("video");
-    addMax(media, function (b) { openClip(id, b); }, "Ampliar o vídeo: " + (byId(id) ? byId(id).title : id));
+    addMax(media, function (b) { openClip(id, b); }, t("Ampliar o vídeo: {title}", { title: byId(id) ? byId(id).title : id }));
     thumb.addEventListener("click", function () { openClip(id, thumb); });
 
     var failed = false;

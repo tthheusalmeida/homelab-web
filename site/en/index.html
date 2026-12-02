@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CognIA — Turn lectures and PDFs into knowledge</title>
+  <meta name="description" content="Desktop app for studying with AI: it transcribes videos on your computer, summarizes, builds mind maps and infographics, and keeps everything in a library of your own." />
+  <meta name="theme-color" content="#0b0c0e" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="CognIA" />
+  <meta property="og:title" content="CognIA — Turn lectures and PDFs into knowledge" />
+  <meta property="og:description" content="Desktop app for studying with AI: it transcribes videos on your computer, summarizes, builds mind maps and infographics, and keeps everything in a library of your own." />
+  <meta property="og:image" content="/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CognIA — Turn lectures and PDFs into knowledge" />
+  <meta name="twitter:description" content="Transcribes on your computer, summarizes with AI and delivers a mind map and an infographic." />
+  <meta name="twitter:image" content="/assets/og.png" />
+  <link rel="icon" href="/assets/icon.png" />
+  <script>
+    /* applies the theme before painting, with no flash */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("homelab.landing.theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/css/fonts.css" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/assets/css/consent.css" />
+  <link rel="stylesheet" href="/assets/css/recursos.css" />
+  <link rel="stylesheet" href="/assets/css/transicao.css" />
+</head>
+<body>
+  <div class="hx-loader" aria-hidden="true"><svg class="hx-comb" viewBox="0 0 48 48" aria-hidden="true"><path class="hex-cell" d="M24.00 8.90L29.72 12.20L29.72 18.80L24.00 22.10L18.28 18.80L18.28 12.20Z"/><path class="hex-cell" d="M31.40 21.80L37.12 25.10L37.12 31.70L31.40 35.00L25.68 31.70L25.68 25.10Z"/><path class="hex-cell" d="M16.60 21.80L22.32 25.10L22.32 31.70L16.60 35.00L10.88 31.70L10.88 25.10Z"/></svg></div>
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="CognIA">
+      <img src="/assets/icon.png" alt="" width="26" height="26" />
+      <span>CognIA</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#recursos">Features</a>
+      <a href="#para-quem">Who it’s for</a>
+      <a href="#como-usar">How it works</a>
+      <a href="#planos">Plans</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-end">
+      <button class="btn hx theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme">
+        <svg class="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn hx btn-sm lang-switch" href="/" hreflang="pt-BR" lang="pt-BR" data-lang="pt" aria-label="Versão em português" title="Português">PT</a>
+      <a class="btn hx btn-sm" href="/en/login/?next=assinaturas">Sign in</a>
+      <a class="btn hx btn-primary btn-sm" href="#baixar">Download</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow reveal">root@cognia:~$ study --with-ai<span class="cursor"></span></p>
+        <h1 class="reveal d1">Study more.<br />Lose less time.</h1>
+        <p class="lead reveal d2">Paste a lecture link or pick a PDF. CognIA transcribes on your computer, summarizes with AI and delivers a mind map and an infographic, all kept in a library of your own.</p>
+        <div class="cta-row reveal d3">
+          <a class="btn hx btn-primary" href="#baixar">Start 7 days free</a>
+          <a class="btn hx btn-flow" href="#recursos">See how it works <svg class="arr" viewBox="0 0 28 12" aria-hidden="true"><path d="M1 6h24M20 1.5 25.5 6 20 10.5"/></svg></a>
+        </div>
+        <p class="fine reveal d3">Windows and Linux · No card needed to start</p>
+      </div>
+      <div class="hero-stage" aria-hidden="true"></div>
+    </section>
+
+    <!-- RECURSOS -->
+    <section class="section" id="recursos">
+      <div class="container">
+        <p class="eyebrow reveal">// features</p>
+        <h2 class="reveal d1 big">See CognIA at work.</h2>
+        <p class="lead reveal d2">Seven features, recorded in the real app.</p>
+        <div class="feat-grid">
+          <ol class="feat-list" role="list">
+            <li><button class="feat-item" type="button" aria-pressed="false" data-title="New task" data-clip="nova-tarefa" data-still="nova-tarefa"><h3><small>01</small>Bring your content</h3><p>Paste a lecture link or pick a PDF. The app downloads it, transcribes on your computer and splits it into parts, showing the progress of each step.</p></button></li>
+            <li><button class="feat-item" type="button" aria-pressed="false" data-title="Library › Books" data-clip="livros"><h3><small>02</small>Build books from your pages</h3><p>Put pages together in a book, with a table of contents, chapters and reading progress. Look at the ready-made ones, then build your own.</p></button></li>
+            <li><button class="feat-item" type="button" aria-pressed="false" data-title="Page › Mind map" data-clip="mapa-mental"><h3><small>03</small>Mind map</h3><p>The AI builds the summary map as a honeycomb. Edit it, save it and download it as PNG.</p></button></li>
+            <li><button class="feat-item" type="button" aria-pressed="false" data-title="Page › Infographic" data-clip="infografico" data-still="infografico"><h3><small>04</small>Infographic</h3><p>The summary becomes a visual story: steps, comparisons and numbers. Download it as PNG, SVG or PDF.</p></button></li>
+            <li><button class="feat-item" type="button" aria-pressed="false" data-title="Page › Reading mode" data-clip="leitura" data-still="leitura"><h3><small>05</small>Distraction-free reading</h3><p>Reading mode with the font, size, zoom and colors you like, and a table of contents beside it.</p></button></li>
+            <li><button class="feat-item" type="button" aria-pressed="false" data-title="AI › Chat" data-clip="chat-rag"><h3><small>06</small>Ask your own text</h3><p>Chat with the AI and it answers based on the pages in your library, searching by meaning (RAG).</p></button></li>
+            <li><button class="feat-item" type="button" aria-pressed="false" data-title="Settings › Backup" data-clip="backup"><h3><small>07</small>One-click backup</h3><p>A single .zip with whatever you choose to take along. Your keys never go with it.</p></button></li>
+          </ol>
+          <figure class="feat-screen" aria-label="CognIA in use">
+            <div class="feat-bar"><i></i><i></i><i></i><span>CognIA</span></div>
+            <div class="feat-stage">
+              <img class="t-dark" src="/assets/app/nova-tarefa-dark-1040.png" width="1040" height="627" alt=""  loading="lazy" decoding="async" />
+              <img class="t-light" src="/assets/app/nova-tarefa-light-1040.png" width="1040" height="627" alt=""  loading="lazy" decoding="async" />
+              <video muted playsinline preload="none" aria-hidden="true"></video>
+              <video muted playsinline preload="none" aria-hidden="true"></video>
+              <div class="feat-soon" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7.2 L29.7 10.5 L29.7 17.1 L24 20.4 L18.3 17.1 L18.3 10.5Z"/><path d="M31.4 21.8 L37.1 25.1 L37.1 31.7 L31.4 35 L25.7 31.7 L25.7 25.1Z"/><path d="M16.6 21.8 L22.3 25.1 L22.3 31.7 L16.6 35 L10.9 31.7 L10.9 25.1Z"/></svg><span>Video for this feature coming soon.</span></div>
+              <div class="feat-prog" aria-hidden="true"><i></i></div>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- O QUE RESOLVE -->
+    <section class="section" id="para-quem">
+      <div class="container split">
+        <div>
+          <p class="eyebrow reveal">// what it solves</p>
+          <h2 class="reveal d1 big">Hours of class become minutes of review.</h2>
+          <p class="lead reveal d2">Studying from video and PDF is slow: pause, rewind, take notes, reorganize. CognIA does the heavy lifting and leaves you with what matters: understanding and reviewing.</p>
+        </div>
+        <div class="honey">
+          <div class="honey-row"><article class="hexcell reveal "><img class="hex-sticker t-dark" src="/assets/stickers/escudo-dark.svg" alt=""  loading="lazy" decoding="async" /><img class="hex-sticker t-light" src="/assets/stickers/escudo-light.svg" alt=""  loading="lazy" decoding="async" /><h3>Certification exams</h3><p>Long video lessons become summaries by topic, ready for the night before the test.</p></article><article class="hexcell reveal d1"><img class="hex-sticker t-dark" src="/assets/stickers/capelo-dark.svg" alt=""  loading="lazy" decoding="async" /><img class="hex-sticker t-light" src="/assets/stickers/capelo-light.svg" alt=""  loading="lazy" decoding="async" /><h3>Grad school</h3><p>Long papers and PDFs split into parts, summarized and tagged so you can find them later.</p></article></div>
+          <div class="honey-row off"><article class="hexcell reveal d2"><img class="hex-sticker t-dark" src="/assets/stickers/lapis-dark.svg" alt=""  loading="lazy" decoding="async" /><img class="hex-sticker t-light" src="/assets/stickers/lapis-light.svg" alt=""  loading="lazy" decoding="async" /><h3>School and entrance exams</h3><p>Mind maps and infographics that explain the subject in a visual way.</p></article><article class="hexcell reveal d3"><img class="hex-sticker t-dark" src="/assets/stickers/monitor-dark.svg" alt=""  loading="lazy" decoding="async" /><img class="hex-sticker t-light" src="/assets/stickers/monitor-light.svg" alt=""  loading="lazy" decoding="async" /><h3>Courses and training</h3><p>Online classes and company training in one library you can look things up in.</p></article></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMO USAR -->
+    <section class="section alt" id="como-usar">
+      <div class="container">
+        <p class="eyebrow reveal">// how it works</p>
+        <h2 class="reveal d1 big">Four steps.<br />No course to learn.</h2>
+        <div class="flow" id="flow">
+          <div class="step" data-seq><span class="hexn"><svg viewBox="0 0 74 84" aria-hidden="true"><polygon class="hr" pathLength="100" points="37,2 71,21.5 71,62.5 37,82 3,62.5 3,21.5"/><polygon class="hf" points="37,2 71,21.5 71,62.5 37,82 3,62.5 3,21.5"/><polygon class="hb" pathLength="100" points="37,2 71,21.5 71,62.5 37,82 3,62.5 3,21.5"/></svg><img class="sticker t-dark" src="/assets/stickers/aula-online-dark.png" alt=""  loading="lazy" decoding="async" /><img class="sticker t-light" src="/assets/stickers/aula-online-light.png" alt=""  loading="lazy" decoding="async" /></span><h3>Bring your content</h3><p data-last>Paste a video link (YouTube and other platforms) or pick a PDF.</p></div>
+          <div class="hexflow" data-seq aria-hidden="true"><svg viewBox="0 0 108 40"><polygon class="cell" style="--k:0" points="10.0,4.9 17.4,9.2 17.4,17.8 10.0,22.1 2.6,17.8 2.6,9.2"/><polygon class="cell" style="--k:1" points="17.8,17.9 25.2,22.2 25.2,30.8 17.8,35.1 10.4,30.8 10.4,22.2"/><polygon class="cell" style="--k:2" points="25.6,4.9 33.0,9.2 33.0,17.8 25.6,22.1 18.2,17.8 18.2,9.2"/><polygon class="cell" style="--k:3" points="33.4,17.9 40.8,22.2 40.8,30.8 33.4,35.1 26.0,30.8 26.0,22.2"/><polygon class="cell" style="--k:4" points="41.2,4.9 48.6,9.2 48.6,17.8 41.2,22.1 33.8,17.8 33.8,9.2"/><polygon class="cell" style="--k:5" points="49.0,17.9 56.4,22.2 56.4,30.8 49.0,35.1 41.6,30.8 41.6,22.2"/><polygon class="cell" style="--k:6" points="56.8,4.9 64.2,9.2 64.2,17.8 56.8,22.1 49.4,17.8 49.4,9.2"/><polygon class="cell" style="--k:7" points="64.6,17.9 72.0,22.2 72.0,30.8 64.6,35.1 57.2,30.8 57.2,22.2"/><polygon class="cell" style="--k:8" points="72.4,4.9 79.8,9.2 79.8,17.8 72.4,22.1 65.0,17.8 65.0,9.2"/><polygon class="cell" style="--k:9" points="80.2,17.9 87.6,22.2 87.6,30.8 80.2,35.1 72.8,30.8 72.8,22.2"/><polygon class="cell" style="--k:10" points="88.0,4.9 95.4,9.2 95.4,17.8 88.0,22.1 80.6,17.8 80.6,9.2"/><polygon class="cell" style="--k:11" data-last points="95.8,17.9 103.2,22.2 103.2,30.8 95.8,35.1 88.4,30.8 88.4,22.2"/></svg></div>
+          <div class="step" data-seq><span class="hexn"><svg viewBox="0 0 74 84" aria-hidden="true"><polygon class="hr" pathLength="100" points="37,2 71,21.5 71,62.5 37,82 3,62.5 3,21.5"/><polygon class="hf" points="37,2 71,21.5 71,62.5 37,82 3,62.5 3,21.5"/><polygon class="hb" pathLength="100" points="37,2 71,21.5 71,62.5 37,82 3,62.5 3,21.5"/></svg><img class="sticker t-dark" src="/assets/stickers/chip-dark.png" alt=""  loading="lazy" decoding="async" /><img class="sticker t-light" src="/assets/stickers/chip-light.png" alt=""  loading="lazy" decoding="async" /></span><h3>Let the app work</h3><p data-last>It extracts the audio, transcribes, splits and summarizes. You can close the app: it resumes where it stopped.</p></div>
+          <div class="hexflow" data-seq aria-hidden="true"><svg viewBox="0 0 108 40"><polygon class="cell" style="--k:0" points="10.0,4.9 17.4,9.2 17.4,17.8 10.0,22.1 2.6,17.8 2.6,9.2"/><polygon class="cell" style="--k:1" points="17.8,17.9 25.2,22.2 25.2,30.8 17.8,35.1 10.4,30.8 10.4,22.2"/><polygon class="cell" style="--k:2" points="25.6,4.9 33.0,9.2 33.0,17.8 25.6,22.1 18.2,17.8 18.2,9.2"/><polygon class="cell" style="--k:3" points="33.4,17.9 40.8,22.2 40.8,30.8 33.4,35.1 26.0,30.8 26.0,22.2"/><polygon class="cell" style="--k:4" points="41.2,4.9 48.6,9.2 48.6,17.8 41.2,22.1 33.8,17.8 33.8,9.2"/><polygon class="cell" style="--k:5" points="49.0,17.9 56.4,22.2 56.4,30.8 49.0,35.1 41.6,30.8 41.6,22.2"/><polygon class="cell" style="--k:6" points="56.8,4.9 64.2,9.2 64.2,17.8 56.8,22.1 49.4,17.8 49.4,9.2"/><polygon class="cell" style="--k:7" points="64.6,17.9 72.0,22.2 72.0,30.8 64.6,35.1 57.2,30.8 57.2,22.2"/><polygon class="cell" style="--k:8" points="72.4,4.9 79.8,9.2 79.8,17.8 72.4,22.1 65.0,17.8 65.0,9.2"/><polygon class="cell" style="--k:9" points="80.2,17.9 87.6,22.2 87.6,30.8 80.2,35.1 72.8,30.8 72.8,22.2"/><polygon class="cell" style="--k:10" points="88.0,4.9 95.4,9.2 95.4,17.8 88.0,22.1 80.6,17.8 80.6,9.2"/><polygon class="cell" style="--k:11" data-last points="95.8,17.9 103.2,22.2 103.2,30.8 95.8,35.1 88.4,30.8 88.4,22.2"/></svg></div>
+          <div class="step" data-seq><span class="hexn"><svg viewBox="0 0 74 84" aria-hidden="true"><polygon class="hr" pathLength="100" points="37,2 71,21.5 71,62.5 37,82 3,62.5 3,21.5"/><polygon class="hf" points="37,2 71,21.5 71,62.5 37,82 3,62.5 3,21.5"/><polygon class="hb" pathLength="100" points="37,2 71,21.5 71,62.5 37,82 3,62.5 3,21.5"/></svg><img class="sticker t-dark" src="/assets/stickers/livro-dark.svg" alt=""  loading="lazy" decoding="async" /><img class="sticker t-light" src="/assets/stickers/livro-light.svg" alt=""  loading="lazy" decoding="async" /></span><h3>Review and study</h3><p data-last>Read the summary, open the mind map, generate the infographic and chat with the AI.</p></div>
+          <div class="hexflow" data-seq aria-hidden="true"><svg viewBox="0 0 108 40"><polygon class="cell" style="--k:0" points="10.0,4.9 17.4,9.2 17.4,17.8 10.0,22.1 2.6,17.8 2.6,9.2"/><polygon class="cell" style="--k:1" points="17.8,17.9 25.2,22.2 25.2,30.8 17.8,35.1 10.4,30.8 10.4,22.2"/><polygon class="cell" style="--k:2" points="25.6,4.9 33.0,9.2 33.0,17.8 25.6,22.1 18.2,17.8 18.2,9.2"/><polygon class="cell" style="--k:3" points="33.4,17.9 40.8,22.2 40.8,30.8 33.4,35.1 26.0,30.8 26.0,22.2"/><polygon class="cell" style="--k:4" points="41.2,4.9 48.6,9.2 48.6,17.8 41.2,22.1 33.8,17.8 33.8,9.2"/><polygon class="cell" style="--k:5" points="49.0,17.9 56.4,22.2 56.4,30.8 49.0,35.1 41.6,30.8 41.6,22.2"/><polygon class="cell" style="--k:6" points="56.8,4.9 64.2,9.2 64.2,17.8 56.8,22.1 49.4,17.8 49.4,9.2"/><polygon class="cell" style="--k:7" points="64.6,17.9 72.0,22.2 72.0,30.8 64.6,35.1 57.2,30.8 57.2,22.2"/><polygon class="cell" style="--k:8" points="72.4,4.9 79.8,9.2 79.8,17.8 72.4,22.1 65.0,17.8 65.0,9.2"/><polygon class="cell" style="--k:9" points="80.2,17.9 87.6,22.2 87.6,30.8 80.2,35.1 72.8,30.8 72.8,22.2"/><polygon class="cell" style="--k:10" points="88.0,4.9 95.4,9.2 95.4,17.8 88.0,22.1 80.6,17.8 80.6,9.2"/><polygon class="cell" style="--k:11" data-last points="95.8,17.9 103.2,22.2 103.2,30.8 95.8,35.1 88.4,30.8 88.4,22.2"/></svg></div>
+          <div class="step" data-seq><span class="hexn"><svg viewBox="0 0 74 84" aria-hidden="true"><polygon class="hr" pathLength="100" points="37,2 71,21.5 71,62.5 37,82 3,62.5 3,21.5"/><polygon class="hf" points="37,2 71,21.5 71,62.5 37,82 3,62.5 3,21.5"/><polygon class="hb" pathLength="100" points="37,2 71,21.5 71,62.5 37,82 3,62.5 3,21.5"/></svg><img class="sticker t-dark" src="/assets/stickers/banco-dark.png" alt=""  loading="lazy" decoding="async" /><img class="sticker t-light" src="/assets/stickers/banco-light.png" alt=""  loading="lazy" decoding="async" /></span><h3>Keep it</h3><p data-last>Everything becomes pages in your library, with search, books and a backup in a single file.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IA + PRIVACIDADE -->
+    <section class="section" id="ia">
+      <div class="container two-col">
+        <div>
+          <p class="eyebrow reveal">// artificial intelligence</p>
+          <h2 class="reveal d1 big">The AI you choose.<br />Your data stays with you.</h2>
+          <p class="lead reveal d2">Use Gemini, Claude or Groq with your own key, or run everything locally with Ollama. If a service is overloaded, the app switches to another one by itself.</p>
+          <ul class="checks reveal d3">
+            <li>Transcription happens <strong>on your computer</strong>: the audio never goes to the cloud.</li>
+            <li>Only the <strong>text</strong> goes to the AI you set up.</li>
+            <li>Keys <strong>encrypted</strong> by the system, left out of the backup.</li>
+            <li>Library in <strong>Markdown</strong>, in a folder of your own.</li>
+            <li>Your own prompts, with named versions (e.g. “For the exam”).</li>
+          </ul>
+        </div>
+        <div class="honey sm" aria-label="Supported AIs">
+          <div class="honey-row"><div class="hexcell  reveal "><img class="ai-logo" src="/assets/ia/gemini.png" width="40" height="40" alt="" /><h3>Gemini</h3><span class="tag">cloud</span></div><div class="hexcell  reveal d1"><img class="ai-logo" src="/assets/ia/anthropic.png" width="40" height="40" alt="" /><h3>Claude</h3><span class="tag">cloud</span></div><div class="hexcell  reveal d2"><img class="ai-logo inv" src="/assets/ia/groq.png" width="40" height="40" alt="" /><h3>Groq</h3><span class="tag">cloud</span></div></div>
+          <div class="honey-row off"><div class="hexcell accent reveal d3"><img class="ai-logo inv" src="/assets/ia/ollama.png" width="40" height="40" alt="" /><h3>Ollama</h3><span class="tag">local</span></div><div class="hexcell reveal d3"><h3>Automatic switch</h3><p>if the model is overloaded</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- E TEM MAIS -->
+    <section class="section alt" id="detalhes">
+      <div class="container">
+        <p class="eyebrow reveal">// and there’s more</p>
+        <h2 class="reveal d1 big">Details that make a difference.</h2>
+        <p class="lead reveal d2">See each one working. Hover for a preview and click to open it larger.</p>
+        <div class="clips-grid">
+          <article class="clip-card reveal" data-clip="livros" data-title="Books" data-where="Library › Books">
+            <div class="clip-media">
+              <button class="clip-thumb" type="button" aria-label="Open the video: Books">
+                <img class="t-dark" src="/assets/app/video/livros-dark.jpg" width="1040" height="628" alt="" loading="lazy" />
+                <img class="t-light" src="/assets/app/video/livros-light.jpg" width="1040" height="628" alt="" loading="lazy" />
+                <video muted loop playsinline preload="none" aria-hidden="true"></video>
+                <span class="clip-play" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="clip-body"><h3>Books</h3><span class="where">Library › Books</span><p>Group pages with a table of contents, search and reading progress.</p></div>
+          </article>
+          <article class="clip-card reveal" data-clip="buscar" data-title="Search in the text" data-where="Pages › Ctrl F">
+            <div class="clip-media">
+              <button class="clip-thumb" type="button" aria-label="Open the video: Search in the text">
+                <img class="t-dark" src="/assets/app/video/buscar-dark.jpg" width="1040" height="628" alt="" loading="lazy" />
+                <img class="t-light" src="/assets/app/video/buscar-light.jpg" width="1040" height="628" alt="" loading="lazy" />
+                <video muted loop playsinline preload="none" aria-hidden="true"></video>
+                <span class="clip-play" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="clip-body"><h3>Search in the text</h3><span class="where">Pages › Ctrl F</span><p>Ctrl F finds the whole phrase and highlights each match.</p></div>
+          </article>
+          <article class="clip-card reveal" data-clip="transcricao" data-title="Timed transcript" data-where="Page › Transcript">
+            <div class="clip-media">
+              <button class="clip-thumb" type="button" aria-label="Open the video: Timed transcript">
+                <img class="t-dark" src="/assets/app/video/transcricao-dark.jpg" width="1040" height="628" alt="" loading="lazy" />
+                <img class="t-light" src="/assets/app/video/transcricao-light.jpg" width="1040" height="628" alt="" loading="lazy" />
+                <video muted loop playsinline preload="none" aria-hidden="true"></video>
+                <span class="clip-play" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="clip-body"><h3>Timed transcript</h3><span class="where">Page › Transcript</span><p>Timestamps and a timeline that open the video at the right spot.</p></div>
+          </article>
+          <article class="clip-card reveal" data-clip="visual" data-title="Your look" data-where="Settings › Appearance">
+            <div class="clip-media">
+              <button class="clip-thumb" type="button" aria-label="Open the video: Your look">
+                <img class="t-dark" src="/assets/app/video/visual-dark.jpg" width="1040" height="628" alt="" loading="lazy" />
+                <img class="t-light" src="/assets/app/video/visual-light.jpg" width="1040" height="628" alt="" loading="lazy" />
+                <video muted loop playsinline preload="none" aria-hidden="true"></video>
+                <span class="clip-play" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="clip-body"><h3>Your look</h3><span class="where">Settings › Appearance</span><p>Light or dark theme and the accent color you choose.</p></div>
+          </article>
+          <article class="clip-card reveal" data-clip="consumo" data-title="AI usage" data-where="AI › Usage">
+            <div class="clip-media">
+              <button class="clip-thumb" type="button" aria-label="Open the video: AI usage">
+                <img class="t-dark" src="/assets/app/video/consumo-dark.jpg" width="1040" height="628" alt="" loading="lazy" />
+                <img class="t-light" src="/assets/app/video/consumo-light.jpg" width="1040" height="628" alt="" loading="lazy" />
+                <video muted loop playsinline preload="none" aria-hidden="true"></video>
+                <span class="clip-play" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="clip-body"><h3>AI usage</h3><span class="where">AI › Usage</span><p>Track requests and cost, with no surprises on your bill.</p></div>
+          </article>
+          <article class="clip-card reveal" data-clip="backup" data-title="One-click backup" data-where="Settings › Backup">
+            <div class="clip-media">
+              <button class="clip-thumb" type="button" aria-label="Open the video: One-click backup">
+                <img class="t-dark" src="/assets/app/video/backup-dark.jpg" width="1040" height="628" alt="" loading="lazy" />
+                <img class="t-light" src="/assets/app/video/backup-light.jpg" width="1040" height="628" alt="" loading="lazy" />
+                <video muted loop playsinline preload="none" aria-hidden="true"></video>
+                <span class="clip-play" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="clip-body"><h3>One-click backup</h3><span class="where">Settings › Backup</span><p>A single .zip with whatever you choose to take along.</p></div>
+          </article>
+        </div>
+        <ul class="more-row">
+          <li class="reveal"><h3>Resumes without losing anything</h3><p>A task that fails continues from the step where it stopped, even after you close the app.</p></li>
+          <li class="reveal"><h3>Heads-up when it’s done</h3><p>A system notification when a long task finishes.</p></li>
+          <li class="reveal"><h3>Light on weak PCs</h3><p>Screens load on demand and queries run gently. Uses the NVIDIA card if there is one.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PLANOS -->
+    <section class="section" id="planos">
+      <div class="container">
+        <p class="eyebrow reveal">// plans</p>
+        <h2 class="reveal d1 big">Start for free.<br />Subscribe when it makes sense.</h2>
+        <div class="plans">
+          <article class="plan reveal">
+  <div class="plan-bar"><span class="led" aria-hidden="true"></span><span class="plan-path">~/plans/trial</span></div>
+  
+  <div class="plan-body">
+            <h3>Trial</h3>
+            <p class="price">7 days <small>free</small></p>
+            <p class="plan-note">Counts from your first sign-in. Needs internet every day.</p>
+            <ul>
+              <li>1 summary per day</li>
+              <li>1 infographic per day</li>
+              <li>1 mind map per day</li>
+              <li>1 video transcript per day</li>
+              <li>1 video summary per day</li>
+              <li class="off">Book library</li>
+              <li class="off">AI chat and the other AI features</li>
+            </ul>
+            <a class="btn hx" href="#baixar">Start the trial</a>
+          </div>
+</article>
+          <article class="plan featured reveal d1">
+  <div class="plan-bar"><span class="led" aria-hidden="true"></span><span class="plan-path">~/plans/pro</span><span class="badge">PRO</span></div>
+  <img class="plan-sticker t-dark" src="/assets/stickers/coroa-dark.svg" alt=""  loading="lazy" decoding="async" /><img class="plan-sticker t-light" src="/assets/stickers/coroa-light.svg" alt=""  loading="lazy" decoding="async" />
+  <div class="plan-body">
+            <h3>Pro</h3>
+            <p class="price"><span data-pro-price>R$ 29.90</span> <small>/ month</small></p>
+            <p class="plan-note">Study as much as you like; the app confirms your subscription online every 30 days.</p>
+            <ul>
+              <li>Everything in the Trial, within the plan’s limits</li>
+              <li>Book library</li>
+              <li>AI chat</li>
+              <li>All AI and task features</li>
+              <li>Updates included</li>
+            </ul>
+            <a class="btn hx btn-primary" href="/en/subscription/">Subscribe to Pro</a>
+          </div>
+</article>
+        </div>
+        <p class="fine center reveal">After the trial you keep access to the summaries and transcripts you already made. Secure payment by Stripe, cancel whenever you like.</p>
+      </div>
+    </section>
+
+    <!-- PERGUNTAS -->
+    <section class="section alt" id="faq">
+      <div class="container two-col faq-grid">
+        <div>
+          <p class="eyebrow reveal">// questions</p>
+          <h2 class="reveal d1 big">Before you download.</h2>
+          <p class="lead reveal d2">The essentials to decide calmly. If something is missing, just write to the e-mail in the footer.</p>
+        </div>
+        <div class="faq reveal d2">
+          <details><summary>Do I need an AI key?</summary><p>To use Gemini, Claude or Groq, yes: you create the key on the service’s website and paste it into the app, which stores it encrypted. If you’d rather not use any, run Ollama on your computer and everything stays local.</p></details>
+          <details><summary>Does it work offline?</summary><p>Transcription always runs on your computer. The summary needs the AI: with local Ollama it works offline; with a cloud AI, it needs internet. Also, the trial asks for a connection once a day and Pro confirms the subscription every 30 days.</p></details>
+          <details><summary>Windows showed a warning when installing. Is that normal?</summary><p>You may see the SmartScreen warning, because the installer does not have a paid digital signature yet. Click “More info” and then “Run anyway”. The source code is visible on GitHub, so you can check it there.</p></details>
+          <details><summary>How do I install on Linux?</summary><p>Download the AppImage, give it execute permission (<code>chmod +x</code>) and open it. Nothing else to install.</p></details>
+          <details><summary>Do my videos and texts go to the cloud?</summary><p>The audio never leaves your computer. Only the transcribed text goes to the AI you set up (and stays on your computer if it is Ollama). The library is a folder of Markdown files of your own.</p></details>
+          <details><summary>What happens after the trial?</summary><p>You keep access to the summaries and transcripts you already made. To keep generating content, subscribe to Pro. You can cancel whenever you like through the payment method.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAIXAR -->
+    <section class="section final" id="baixar">
+      <div class="container center">
+        <div class="final-logo3d reveal"><canvas id="logo3d" aria-hidden="true"></canvas><img class="final-fallback" src="/assets/icon.png" alt="" width="96" height="96" /></div>
+        <h2 class="reveal d1 big">Ready to study<br />your way?</h2>
+        <p class="lead reveal d2 narrow">Sign in with your Google account, download the app and start the 7-day trial.</p>
+        <div class="cta-row center-row reveal d3">
+          <a class="btn hx btn-google" href="/en/login/" id="google-login">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.5-.2-2.2H12v4.3h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.5Z"/><path fill="#34A853" d="M12 23.5c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.3 1.1-3.9 1.1-3 0-5.5-2-6.4-4.7H1.8v3A11.5 11.5 0 0 0 12 23.5Z"/><path fill="#FBBC05" d="M5.6 14.2a6.9 6.9 0 0 1 0-4.4v-3H1.8a11.5 11.5 0 0 0 0 10.4l3.8-3Z"/><path fill="#EA4335" d="M12 5.4c1.7 0 3.2.6 4.4 1.7l3.3-3.3A11.5 11.5 0 0 0 1.8 6.8l3.8 3c.9-2.7 3.4-4.4 6.4-4.4Z"/></svg>
+            Sign in with Google
+          </a>
+          <a class="btn hx" href="https://github.com/tthheusalmeida/homelab/releases/latest">Download for Windows or Linux</a>
+        </div>
+        <p class="fine reveal d3">Windows: .exe installer · Linux: AppImage · Source code visible on GitHub</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="foot-grid">
+        <div class="foot-about">
+          <span class="brand"><img src="/assets/icon.png" alt="" width="28" height="28" /> CognIA</span>
+          <p>Turn videos, lectures and PDFs into organized knowledge, on your own computer.</p>
+          <div class="social">
+            <a href="https://github.com/tthheusalmeida/homelab" aria-label="Project on GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.500 2.800 5.400 3.100 5.400 3.100a4.200 4.200 0 0 0-.1 3.200A4.600 4.600 0 0 0 4 9.500c0 4.600 2.700 5.700 5.500 6-.6.600-.6 1.200-.5 2V21"/></svg></a>
+            <a href="#" data-empresa-href="email" aria-label="Send an e-mail"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#recursos">Features</a></li>
+            <li><a href="#para-quem">Who it’s for</a></li>
+            <li><a href="#como-usar">How it works</a></li>
+            <li><a href="#ia">AI and privacy</a></li>
+            <li><a href="#planos">Plans</a></li>
+            <li><a href="#faq">Questions</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Download</h4>
+          <ul>
+            <li><a href="/en/login/">Sign in with Google</a></li>
+            <li><a href="https://github.com/tthheusalmeida/homelab/releases/latest">Windows (.exe)</a></li>
+            <li><a href="https://github.com/tthheusalmeida/homelab/releases/latest">Linux (AppImage)</a></li>
+            <li><a href="https://github.com/tthheusalmeida/homelab">Source code</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <address class="company" aria-label="Seller identification">
+            <strong data-empresa="razaoSocial"></strong>
+            <span>CNPJ (Brazilian company ID): <span data-empresa="cnpj"></span></span>
+            <span data-empresa="endereco"></span>
+            <a data-empresa="email" data-empresa-mailto></a>
+          </address>
+          <ul>
+            <li><a href="/en/contact/">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 CognIA · All rights reserved · Made for people who study.</span>
+        <nav class="foot-legal" aria-label="Legal documents">
+          <a href="/en/terms/">Terms of use</a>
+          <a href="/en/privacy/">Privacy and cookies</a>
+          <a href="/en/withdrawal/">Right of withdrawal</a>
+          <a href="/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a>
+          <button class="linklike" type="button" data-consent-open>Cookie preferences</button>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="to-top" type="button" aria-label="Back to top">
+    <svg class="tt-ring" viewBox="0 0 74 84" aria-hidden="true"><polygon class="tt-bg" pathLength="100" points="37,3 70,22 70,62 37,81 4,62 4,22"/><polygon class="tt-fg" pathLength="100" points="37,3 70,22 70,62 37,81 4,62 4,22"/></svg>
+    <svg class="tt-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>
+  </button>
+
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/main.js"></script>
+  <script src="/boot3d.js"></script>
+  <script src="/recursos.js"></script>
+  <script src="/slider.js"></script>
+  <script src="/player.js"></script>
+  <script src="/faq.js"></script>
+  <script src="/honey.js"></script>
+  <script src="/assets/js/empresa.js" defer></script>
+  <script src="/assets/js/transicao.js" defer></script>
+  <script src="/assets/js/trackers-config.js"></script>
+  <script src="/assets/js/consent.js" defer></script>
+</body>
+</html>

@@ -7,6 +7,7 @@ use Homelab\PriceCatalog;
 use Homelab\Request;
 use Homelab\Response;
 use Homelab\Route;
+use Homelab\Signup;
 
 /** Público: o preço do Pro vem do Stripe, então trocar a variável do preço atualiza site e checkout juntos. */
 final class PlansRoute implements Route
@@ -22,6 +23,6 @@ final class PlansRoute implements Route
 
     public function handle(Request $request, ?array $identity, int $now): Response
     {
-        return new Response(200, ['pro' => $this->catalog->pro($now), 'trialDays' => \Homelab\Plans::TRIAL_DAYS]);
+        return new Response(200, ['pro' => $this->catalog->pro($now), 'proUsd' => $this->catalog->pro($now, Signup::USD), 'trialDays' => \Homelab\Plans::TRIAL_DAYS]);
     }
 }

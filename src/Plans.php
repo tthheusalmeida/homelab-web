@@ -24,9 +24,16 @@ final class Plans
     {
     }
 
-    /** Preço usado em novos checkouts. */
-    public function activePriceId(): string
+    /**
+     * Preço usado em novos checkouts, na moeda do cadastro do usuário (Signup::BRL ou USD).
+     * Sem preço em dólar configurado, todo mundo paga o preço em real.
+     */
+    public function activePriceId(string $currency = Signup::BRL): string
     {
+        $usd = $this->config->get('stripe.proPriceActiveUsd');
+        if ($currency === Signup::USD && is_string($usd) && $usd !== '') {
+            return $usd;
+        }
         return $this->config->string('stripe.proPriceActive');
     }
 
@@ -35,7 +42,8 @@ final class Plans
     {
         $accepted = $this->config->get('stripe.proPricesAccepted', []);
         $ids = is_array($accepted) ? array_values(array_filter($accepted, 'is_string')) : [];
-        $ids[] = $this->activePriceId();
+        $ids[] = $this->activePriceId(Signup::BRL);
+        $ids[] = $this->activePriceId(Signup::USD);
         return array_values(array_unique($ids));
     }
 

@@ -32,7 +32,7 @@
   function setStills(name) {
     Array.prototype.forEach.call(stills, function (img) {
       var t = img.classList.contains("t-light") ? "light" : "dark";
-      if (name) img.src = "assets/app/" + name + "-" + t + "-1040.png";
+      if (name) img.src = "/assets/app/" + name + "-" + t + "-1040.png";
       img.hidden = !name;
     });
     return !!name;
@@ -83,7 +83,7 @@
       el.classList.toggle("active", k === current);
       el.setAttribute("aria-pressed", k === current ? "true" : "false");
     });
-    if (title) title.textContent = li.getAttribute("data-title") || "HomeLab";
+    if (title) title.textContent = li.getAttribute("data-title") || "CognIA";
     clearTimer();
     paint(0);
     var myToken = ++token;
@@ -101,7 +101,7 @@
       };
       incoming.onerror = function () { incoming.onerror = null; };
       incoming.loop = !auto;
-      incoming.src = "assets/app/video/" + clip + "-" + theme() + (useWebm ? ".webm" : ".mp4");
+      incoming.src = "/assets/app/video/" + clip + "-" + theme() + (useWebm ? ".webm" : ".mp4");
       incoming.load();
     } else {
       live.classList.remove("on");

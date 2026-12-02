@@ -9,11 +9,12 @@
 (function () {
   "use strict";
 
+  var t = window.i18n.t;
   var KEY = "homelab.consent";
   var VERSION = 1; // subir quando a lista de categorias ou os textos mudarem: todos escolhem de novo
   var CATEGORIES = [
-    { id: "analytics", title: "Análise de uso", text: "Mostra como o site é usado, sem identificar você, para melhorarmos a página." },
-    { id: "marketing", title: "Marketing", text: "Mede campanhas e permite anúncios mais relevantes em outros sites." },
+    { id: "analytics", title: t("Análise de uso"), text: t("Mostra como o site é usado, sem identificar você, para melhorarmos a página.") },
+    { id: "marketing", title: t("Marketing"), text: t("Mede campanhas e permite anúncios mais relevantes em outros sites.") },
   ];
 
   var memory = null; // se o navegador bloquear o armazenamento, vale só até fechar a página
@@ -121,8 +122,8 @@
 
     var checks = {};
     var rows = [el("div", { class: "cc-row" }, [
-      el("input", { type: "checkbox", checked: "", disabled: "", "aria-label": "Armazenamento essencial, sempre ativo" }),
-      el("span", {}, [el("strong", { text: "Essenciais" }), el("small", { text: "Tema, sua escolha de cookies e o login. Necessários para o site funcionar; sempre ativos." })]),
+      el("input", { type: "checkbox", checked: "", disabled: "", "aria-label": t("Armazenamento essencial, sempre ativo") }),
+      el("span", {}, [el("strong", { text: t("Essenciais") }), el("small", { text: t("Tema, sua escolha de cookies e o login. Necessários para o site funcionar; sempre ativos.") })]),
     ])];
     CATEGORIES.forEach(function (c) {
       var input = el("input", { type: "checkbox", id: "cc-" + c.id });
@@ -133,18 +134,18 @@
     var panel = el("div", { class: "cc-panel", id: "cc-panel" }, rows);
     panel.hidden = !showPanel;
 
-    var link = el("a", { href: "/privacidade/", text: "Política de privacidade e cookies" });
+    var link = el("a", { href: window.i18n.path("privacy"), text: t("Política de privacidade e cookies") });
     var text = el("p", { id: "cc-text" }, [
-      document.createTextNode("Usamos só o essencial para o site funcionar. Análise de uso e marketing ficam desligados até você escolher. Leia a "),
+      document.createTextNode(t("Usamos só o essencial para o site funcionar. Análise de uso e marketing ficam desligados até você escolher. Leia a ")),
       link,
       document.createTextNode("."),
     ]);
 
-    var reject = button("Rejeitar tudo", "reject", "btn hx btn-primary btn-sm cc-btn");
-    var accept = button("Aceitar tudo", "accept", "btn hx btn-primary btn-sm cc-btn");
-    var save = button("Salvar escolhas", "save", "btn hx btn-primary btn-sm cc-btn");
+    var reject = button(t("Rejeitar tudo"), "reject", "btn hx btn-primary btn-sm cc-btn");
+    var accept = button(t("Aceitar tudo"), "accept", "btn hx btn-primary btn-sm cc-btn");
+    var save = button(t("Salvar escolhas"), "save", "btn hx btn-primary btn-sm cc-btn");
     save.hidden = !showPanel;
-    var custom = button("Personalizar", "custom", "linklike cc-custom");
+    var custom = button(t("Personalizar"), "custom", "linklike cc-custom");
     custom.setAttribute("aria-expanded", showPanel ? "true" : "false");
     custom.setAttribute("aria-controls", "cc-panel");
     custom.hidden = showPanel;
@@ -160,7 +161,7 @@
 
     root = el("div", { class: "cc", role: "dialog", "aria-modal": "false", "aria-labelledby": "cc-title", "aria-describedby": "cc-text" }, [
       el("div", { class: "cc-body" }, [
-        el("div", { class: "cc-head" }, [el("h2", { id: "cc-title", text: "Sua privacidade" }), text]),
+        el("div", { class: "cc-head" }, [el("h2", { id: "cc-title", text: t("Sua privacidade") }), text]),
         panel,
         el("div", { class: "cc-actions" }, [custom, reject, accept, save]),
       ]),
